@@ -1,0 +1,500 @@
+{"tokens": ["red", "white", "shirt"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["green", "linen", "jacket", "in", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "soccer", "ball"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["puma", "t", "shirt", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["white", "cotton", "dress", "of", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "leather", "t", "shirt", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["red", "cotton", "jeans", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "green", "shirt"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["purple", "white", "shirt"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["black", "leather", "jacket", "and", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "wool", "wallet", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["polyester", "jeans"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["purple", "polyester", "swimming", "suit", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["white", "cotton", "wallet", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["silk", "wallet"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["trending", "and", "best", "on", "of"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["puma", "jacket", "women"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["white", "polyester", "swimming", "suit", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["black", "wool", "shirt", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["purple", "cotton", "t", "shirt", "on", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["white", "leather", "shirt", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["red", "denim", "dress", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "yellow", "purple", "swimming", "suit"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["pink", "linen", "jacket", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["cotton", "running", "shoes"], "labels": ["B-Material", "B-ProductType", "I-ProductType"]}
+{"tokens": ["purple", "silk", "wallet", "of", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "cotton", "wallet", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["red", "jeans"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["white", "cotton", "wallet", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "leather", "swimming", "suit", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "pink", "jeans"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["reebok", "jacket", "boys"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["and", "top", "of", "with", "best"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["purple", "polyester", "shirt", "for", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "silk", "jeans", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["top", "in", "a", "and", "best"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["white", "purple", "running", "shoes"], "labels": ["B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["pink", "cotton", "jeans", "with", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["white", "pink", "black", "jeans"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["pink", "wool", "jacket", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "denim", "running", "shoes", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["reebok", "t", "shirt", "with", "boys"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "polyester", "shirt", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["purple", "green", "shirt"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["blue", "soccer", "ball"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["adidas", "running", "shoes", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["red", "silk", "t", "shirt", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "cotton", "shirt", "of", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["blue", "polyester", "jeans", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "white", "soccer", "ball"], "labels": ["B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["pink", "cotton", "jeans", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "linen", "shirt", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["red", "silk", "swimming", "suit", "on", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["black", "leather", "jeans", "or", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "pink", "t", "shirt"], "labels": ["B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["purple", "denim", "swimming", "suit", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["red", "jeans"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["top", "for", "or", "on", "best"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["pink", "cotton", "dress", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "polyester", "running", "shoes", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["red", "polyester", "shirt", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["white", "polyester", "t", "shirt", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["swimming", "suit", "boys"], "labels": ["B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "denim", "jeans", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "leather", "t", "shirt", "for", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["white", "denim", "soccer", "ball", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["purple", "dress"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["yellow", "cotton", "running", "shoes", "on", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "silk", "soccer", "ball", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["white", "wool", "wallet", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["purple", "cotton", "t", "shirt", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "leather", "shirt", "of", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "wallet"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["adidas", "jacket", "a", "girls"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["white", "shirt"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["jeans", "men"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["black", "red", "swimming", "suit"], "labels": ["B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["pink", "denim", "running", "shoes", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["wallet", "of", "girls"], "labels": ["B-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "green", "shirt"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["white", "polyester", "t", "shirt", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["dress", "in", "women"], "labels": ["B-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "silk", "swimming", "suit", "on", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "dress"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["green", "wool", "soccer", "ball", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["white", "silk", "wallet", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["adidas", "t", "shirt", "a", "women"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["white", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["green", "leather", "running", "shoes", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["purple", "yellow", "pink", "jacket"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["new", "top", "or", "and", "on"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["blue", "wool", "running", "shoes", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["black", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["yellow", "polyester", "jacket", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "denim", "t", "shirt", "the", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["puma", "jacket", "of", "girls"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["nike", "jeans", "and", "boys"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "linen", "swimming", "suit", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["purple", "wool", "swimming", "suit", "and", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "polyester", "running", "shoes", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["polyester", "dress"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["white", "linen", "wallet", "a", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["purple", "silk", "soccer", "ball", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["purple", "wool", "running", "shoes", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "jeans"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["green", "wool", "running", "shoes", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "silk", "running", "shoes", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "leather", "wallet", "a", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "wallet"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["shirt", "a", "boys"], "labels": ["B-ProductType", "O", "B-Gender"]}
+{"tokens": ["black", "red", "wallet"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["top", "of", "in", "trending", "for"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["blue", "purple", "shirt"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["green", "wool", "shirt", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["jeans", "girls"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["red", "purple", "yellow", "shirt"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["wallet", "boys"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["for", "in", "or", "new", "best"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["adidas", "jacket", "a", "girls"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["nike", "t", "shirt", "women"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["purple", "yellow", "jeans"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["white", "pink", "jeans"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["yellow", "polyester", "swimming", "suit", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["jeans", "women"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["red", "yellow", "purple", "soccer", "ball"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["pink", "cotton", "shirt", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["nike", "jacket", "girls"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "denim", "wallet", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["and", "trending", "on", "a", "top"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["red", "swimming", "suit"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["white", "wool", "t", "shirt", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "cotton", "shirt", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["adidas", "running", "shoes", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "linen", "swimming", "suit", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "leather", "soccer", "ball", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["puma", "soccer", "ball", "on", "women"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["best", "in", "with", "and", "new"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["green", "cotton", "wallet", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["white", "linen", "jeans", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "pink", "dress"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["wallet", "with", "girls"], "labels": ["B-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "linen", "shirt", "of", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "denim", "running", "shoes", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["pink", "jeans"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["polyester", "jacket"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["black", "wool", "wallet", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "cotton", "soccer", "ball", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["and", "of", "new", "the", "trending"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["reebok", "soccer", "ball", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["white", "wool", "swimming", "suit", "of", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["blue", "leather", "running", "shoes", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["puma", "jacket", "men"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "cotton", "dress", "a", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["trending", "best", "a", "for", "on"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["adidas", "jeans", "girls"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["puma", "dress", "girls"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["shirt", "in", "women"], "labels": ["B-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "linen", "running", "shoes", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["black", "polyester", "running", "shoes", "on", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["white", "polyester", "jacket", "a", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["nike", "swimming", "suit", "boys"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["purple", "silk", "swimming", "suit", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["pink", "wool", "jeans", "of", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "cotton", "shirt", "for", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "silk", "jacket", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "denim", "running", "shoes", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["nike", "running", "shoes", "women"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["pink", "dress"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["blue", "silk", "jacket", "for", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["pink", "wool", "soccer", "ball", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["white", "linen", "soccer", "ball", "and", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "running", "shoes"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["yellow", "green", "soccer", "ball"], "labels": ["B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["white", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["black", "linen", "swimming", "suit", "for", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "wool", "swimming", "suit", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["polyester", "wallet"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["white", "denim", "shirt", "and", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["adidas", "jeans", "the", "girls"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["polyester", "wallet"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["adidas", "running", "shoes", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["new", "best", "for", "the", "and"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["blue", "leather", "wallet", "the", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["nike", "jacket", "girls"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["red", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["puma", "jeans", "men"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "cotton", "t", "shirt", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["green", "dress"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["green", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["or", "new", "the", "best", "and"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["t", "shirt", "men"], "labels": ["B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["adidas", "t", "shirt", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "leather", "shirt", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "linen", "jacket", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["swimming", "suit", "men"], "labels": ["B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["black", "leather", "t", "shirt", "or", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "denim", "dress", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["nike", "t", "shirt", "girls"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["reebok", "running", "shoes", "women"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["swimming", "suit", "on", "women"], "labels": ["B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "cotton", "t", "shirt", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["black", "wool", "jeans", "in", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "polyester", "running", "shoes", "for", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "white", "red", "dress"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["yellow", "denim", "jeans", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "denim", "wallet", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["purple", "wool", "dress", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "leather", "jeans", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["silk", "wallet"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["t", "shirt", "women"], "labels": ["B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "polyester", "soccer", "ball", "with", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "cotton", "dress", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["pink", "silk", "t", "shirt", "for", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["blue", "wool", "jeans", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["red", "wallet"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["purple", "green", "jacket"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["for", "or", "top", "best", "on"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["puma", "shirt", "with", "boys"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["blue", "polyester", "running", "shoes", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["soccer", "ball", "boys"], "labels": ["B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["reebok", "running", "shoes", "girls"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "cotton", "shirt", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "pink", "purple", "swimming", "suit"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["yellow", "swimming", "suit"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["purple", "cotton", "shirt", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "linen", "jeans", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["pink", "cotton", "dress", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["red", "linen", "shirt", "the", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["pink", "wool", "jacket", "with", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["dress", "men"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "green", "wallet"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["yellow", "polyester", "running", "shoes", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["denim", "running", "shoes"], "labels": ["B-Material", "B-ProductType", "I-ProductType"]}
+{"tokens": ["polyester", "dress"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["purple", "polyester", "t", "shirt", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["pink", "polyester", "soccer", "ball", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["green", "linen", "running", "shoes", "and", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "swimming", "suit"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["pink", "soccer", "ball"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["blue", "red", "jeans"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["yellow", "linen", "jacket", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "wool", "wallet", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "polyester", "wallet", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "blue", "yellow", "swimming", "suit"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["black", "wool", "jeans", "with", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["top", "of", "a", "new", "the"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["blue", "shirt"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["green", "silk", "swimming", "suit", "with", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "wallet"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["reebok", "swimming", "suit", "the", "girls"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "wool", "jeans", "for", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "t", "shirt"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["t", "shirt", "girls"], "labels": ["B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["green", "denim", "running", "shoes", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["black", "linen", "wallet", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "wool", "soccer", "ball", "for", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["reebok", "shirt", "men"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "cotton", "wallet", "with", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["white", "leather", "jeans", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["pink", "leather", "t", "shirt", "in", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["blue", "black", "jacket"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["wallet", "women"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["black", "denim", "shirt", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["puma", "jacket", "boys"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["white", "purple", "running", "shoes"], "labels": ["B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["and", "top", "best", "in", "a"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["black", "green", "blue", "swimming", "suit"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["black", "wool", "swimming", "suit", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["white", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["blue", "polyester", "shirt", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "white", "purple", "jacket"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["yellow", "leather", "wallet", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["wool", "swimming", "suit"], "labels": ["B-Material", "B-ProductType", "I-ProductType"]}
+{"tokens": ["yellow", "denim", "jacket", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["best", "with", "a", "trending", "of"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["green", "wool", "jacket", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "wool", "swimming", "suit", "the", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["pink", "black", "wallet"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["black", "cotton", "soccer", "ball", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "silk", "jacket", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["in", "a", "trending", "new", "the"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["yellow", "denim", "soccer", "ball", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["red", "silk", "swimming", "suit", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["pink", "cotton", "running", "shoes", "and", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["reebok", "jeans", "girls"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["red", "jeans"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["jeans", "men"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "linen", "shirt", "with", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "running", "shoes"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["nike", "shirt", "girls"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["purple", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["swimming", "suit", "in", "women"], "labels": ["B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "red", "jeans"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["pink", "yellow", "jacket"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["pink", "cotton", "dress", "and", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["pink", "linen", "shirt", "of", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "soccer", "ball"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["white", "denim", "soccer", "ball", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["adidas", "shirt", "girls"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "leather", "t", "shirt", "or", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["pink", "black", "purple", "jacket"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["adidas", "swimming", "suit", "of", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["puma", "soccer", "ball", "boys"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "cotton", "running", "shoes", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["pink", "silk", "shirt", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "black", "purple", "jacket"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["reebok", "jacket", "a", "women"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["nike", "swimming", "suit", "for", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["puma", "jeans", "boys"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["purple", "white", "soccer", "ball"], "labels": ["B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["puma", "wallet", "men"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "linen", "jacket", "on", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["or", "trending", "with", "new", "on"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["yellow", "red", "dress"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["black", "leather", "running", "shoes", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["adidas", "shirt", "and", "women"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "leather", "jacket", "the", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "polyester", "jacket", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "silk", "running", "shoes", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "linen", "jacket", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["white", "shirt"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["yellow", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["green", "jeans"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["white", "denim", "jacket", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["purple", "leather", "running", "shoes", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "pink", "white", "shirt"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["adidas", "running", "shoes", "in", "boys"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "denim", "jeans", "on", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["silk", "dress"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["dress", "boys"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["black", "denim", "running", "shoes", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["purple", "silk", "swimming", "suit", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["black", "denim", "t", "shirt", "the", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["soccer", "ball", "girls"], "labels": ["B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["soccer", "ball", "girls"], "labels": ["B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["red", "denim", "wallet", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["polyester", "jacket"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["nike", "shirt", "girls"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "green", "pink", "jeans"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["silk", "running", "shoes"], "labels": ["B-Material", "B-ProductType", "I-ProductType"]}
+{"tokens": ["black", "silk", "jacket", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["nike", "jacket", "and", "men"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "shirt"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["black", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["green", "denim", "jeans", "with", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["white", "leather", "running", "shoes", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "wool", "jeans", "in", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "shirt"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["reebok", "t", "shirt", "of", "girls"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["blue", "leather", "dress", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["white", "yellow", "soccer", "ball"], "labels": ["B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["wool", "t", "shirt"], "labels": ["B-Material", "B-ProductType", "I-ProductType"]}
+{"tokens": ["puma", "running", "shoes", "for", "women"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["polyester", "jeans"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["white", "wool", "jacket", "of", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "wool", "jacket", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["adidas", "wallet", "with", "girls"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "shirt"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["purple", "silk", "swimming", "suit", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["reebok", "soccer", "ball", "with", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["blue", "leather", "running", "shoes", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["purple", "cotton", "jacket", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["nike", "jacket", "girls"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["puma", "t", "shirt", "girls"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["nike", "jeans", "women"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["red", "purple", "dress"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["white", "silk", "swimming", "suit", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["black", "linen", "t", "shirt", "and", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "denim", "dress", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "soccer", "ball"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["reebok", "swimming", "suit", "boys"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["white", "denim", "shirt", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "leather", "jeans", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "silk", "shirt", "or", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "leather", "swimming", "suit", "and", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["adidas", "jacket", "for", "women"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["adidas", "jacket", "and", "men"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["blue", "dress"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["running", "shoes", "of", "women"], "labels": ["B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["white", "linen", "running", "shoes", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["red", "polyester", "dress", "for", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["of", "best", "for", "a", "trending"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["yellow", "soccer", "ball"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["adidas", "swimming", "suit", "girls"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["pink", "linen", "jeans", "the", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["white", "shirt"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["pink", "swimming", "suit"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["white", "leather", "dress", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["purple", "swimming", "suit"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["puma", "wallet", "or", "women"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "wool", "soccer", "ball", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["reebok", "running", "shoes", "the", "boys"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["black", "polyester", "wallet", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["purple", "wool", "swimming", "suit", "on", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["polyester", "swimming", "suit"], "labels": ["B-Material", "B-ProductType", "I-ProductType"]}
+{"tokens": ["cotton", "swimming", "suit"], "labels": ["B-Material", "B-ProductType", "I-ProductType"]}
+{"tokens": ["red", "white", "yellow", "wallet"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["white", "wool", "shirt", "or", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["nike", "dress", "women"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "polyester", "jeans", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["jacket", "men"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["reebok", "wallet", "and", "men"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["black", "linen", "shirt", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["leather", "jeans"], "labels": ["B-Material", "B-ProductType"]}
+{"tokens": ["red", "denim", "soccer", "ball", "the", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["blue", "swimming", "suit"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["reebok", "soccer", "ball", "of", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["dress", "girls"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["pink", "denim", "shirt", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "denim", "swimming", "suit", "of", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "shirt"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["purple", "shirt"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["puma", "soccer", "ball", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["dress", "the", "girls"], "labels": ["B-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "wool", "jacket", "on", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["with", "best", "in", "trending", "of"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["white", "cotton", "jacket", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "silk", "wallet", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["puma", "dress", "boys"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["black", "yellow", "green", "wallet"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["white", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["green", "wool", "wallet", "with", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "wool", "dress", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "polyester", "t", "shirt", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["red", "linen", "t", "shirt", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["black", "wool", "jacket", "of", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["swimming", "suit", "the", "women"], "labels": ["B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["black", "yellow", "dress"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["red", "wallet"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["white", "linen", "dress", "or", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "green", "white", "swimming", "suit"], "labels": ["B-Color", "B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["blue", "yellow", "dress"], "labels": ["B-Color", "B-Color", "B-ProductType"]}
+{"tokens": ["white", "silk", "running", "shoes", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["the", "trending", "for", "best", "a"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["a", "or", "new", "top", "of"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["pink", "leather", "soccer", "ball", "and", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["blue", "linen", "shirt", "of", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "cotton", "swimming", "suit", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "cotton", "running", "shoes", "with", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["jacket", "of", "women"], "labels": ["B-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "polyester", "shirt", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["reebok", "swimming", "suit", "of", "women"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "denim", "dress", "and", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["purple", "jeans"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["blue", "linen", "soccer", "ball", "for", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["pink", "leather", "running", "shoes", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "dress"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["or", "on", "and", "trending", "top"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["in", "the", "of", "trending", "new"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["white", "wool", "dress", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "silk", "running", "shoes", "or", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["red", "denim", "jeans", "on", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["green", "shirt"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["purple", "cotton", "soccer", "ball", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["green", "leather", "swimming", "suit", "in", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["reebok", "shirt", "girls"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["blue", "soccer", "ball"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["purple", "soccer", "ball"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["jacket", "men"], "labels": ["B-ProductType", "B-Gender"]}
+{"tokens": ["pink", "dress"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["polyester", "running", "shoes"], "labels": ["B-Material", "B-ProductType", "I-ProductType"]}
+{"tokens": ["yellow", "polyester", "soccer", "ball", "on", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["nike", "jacket", "the", "men"], "labels": ["O", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["pink", "cotton", "jacket", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["yellow", "polyester", "swimming", "suit", "in", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["pink", "leather", "shirt", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["puma", "swimming", "suit", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "linen", "swimming", "suit", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "polyester", "jeans", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["adidas", "swimming", "suit", "men"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["white", "polyester", "dress", "and", "girls"], "labels": ["B-Color", "B-Material", "B-ProductType", "O", "B-Gender"]}
+{"tokens": ["black", "soccer", "ball"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["adidas", "soccer", "ball", "for", "boys"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "leather", "soccer", "ball", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["cotton", "soccer", "ball"], "labels": ["B-Material", "B-ProductType", "I-ProductType"]}
+{"tokens": ["purple", "leather", "t", "shirt", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["blue", "running", "shoes"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["silk", "running", "shoes"], "labels": ["B-Material", "B-ProductType", "I-ProductType"]}
+{"tokens": ["white", "red", "soccer", "ball"], "labels": ["B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["top", "of", "in", "best", "the"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["purple", "wool", "soccer", "ball", "a", "women"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "swimming", "suit"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["yellow", "polyester", "running", "shoes", "men"], "labels": ["B-Color", "B-Material", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["pink", "linen", "wallet", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
+{"tokens": ["of", "best", "a", "and", "trending"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["top", "in", "for", "a", "best"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["puma", "jacket", "boys"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["adidas", "shirt", "men"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["nike", "t", "shirt", "boys"], "labels": ["O", "B-ProductType", "I-ProductType", "B-Gender"]}
+{"tokens": ["purple", "green", "t", "shirt"], "labels": ["B-Color", "B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["black", "wallet"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["pink", "t", "shirt"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["reebok", "soccer", "ball", "with", "women"], "labels": ["O", "B-ProductType", "I-ProductType", "O", "B-Gender"]}
+{"tokens": ["yellow", "jeans"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["red", "jacket"], "labels": ["B-Color", "B-ProductType"]}
+{"tokens": ["puma", "jacket", "women"], "labels": ["O", "B-ProductType", "B-Gender"]}
+{"tokens": ["green", "swimming", "suit"], "labels": ["B-Color", "B-ProductType", "I-ProductType"]}
+{"tokens": ["pink", "cotton", "jeans", "boys"], "labels": ["B-Color", "B-Material", "B-ProductType", "B-Gender"]}
