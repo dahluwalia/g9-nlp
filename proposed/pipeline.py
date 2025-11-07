@@ -17,6 +17,20 @@ It will do the following:
       context-aware resolution
 5. Allow user interaction
 """
+# Fix for Python 3.8.0: importlib.metadata doesn't have packages_distributions
+# Patch it with importlib_metadata backport before any other imports
+try:
+    from importlib import metadata
+    if not hasattr(metadata, 'packages_distributions'):
+        try:
+            import importlib_metadata
+            # Monkey-patch packages_distributions if missing
+            metadata.packages_distributions = importlib_metadata.packages_distributions
+        except ImportError:
+            pass  # importlib_metadata not available, will use fallback
+except ImportError:
+    pass
+
 import argparse
 import json
 import os

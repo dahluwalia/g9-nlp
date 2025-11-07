@@ -14,8 +14,6 @@ import re
 import string
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 from nltk.corpus import wordnet, stopwords
-from quantulum3 import parser
-from transformers import T5ForConditionalGeneration, T5Tokenizer
 import torch
 import nltk
 
@@ -84,6 +82,23 @@ except LookupError:
     STOPWORDS = set()
     print("Warning: NLTK stopwords not available. Using empty set.")
 
+# Add common conversational filler words not in standard stopwords
+# These are common in search queries and should be removed
+ADDITIONAL_FILLER_WORDS = {
+    'um', 'uh', 'er', 'ah',  # Hesitation sounds
+    'like', 'you know', 'ya know',  # Discourse markers
+    'know', 'want', 'get', 'got',  # Common but non-informative in queries
+    'just', 'really', 'very', 'quite', 'pretty',  # Intensifiers
+    'thing', 'things', 'stuff',  # Vague nouns
+    'maybe', 'probably', 'perhaps',  # Uncertainty markers
+    'well', 'so', 'okay', 'ok',  # Discourse markers
+    'actually', 'basically', 'literally',  # Filler adverbs
+    'right', 'yeah', 'yep', 'nope',  # Agreement markers
+}
+
+# Combine NLTK stopwords with additional filler words
+STOPWORDS.update(ADDITIONAL_FILLER_WORDS)
+
 
 def update_stopwords(add_words=None, remove_words=None):
     """
@@ -100,27 +115,45 @@ def update_stopwords(add_words=None, remove_words=None):
         STOPWORDS.difference_update(remove_words)
 
 
-# Initialize T5 model for typo correction (lazy loading)
-_typo_model = None
-_typo_tokenizer = None
+# Initialize spell checker for typo correction (lazy loading)
+_spell_checker = None
+
+# Initialize quantulum3 parser (lazy loading to avoid slow import)
+_quantulum_parser = None
 
 
-def _get_typo_model():
-    """Lazy load T5 model for typo correction."""
-    global _typo_model, _typo_tokenizer
-    if _typo_model is None:
-        # Can be changed to t5-base or fine-tuned model
-        model_name = "t5-small"
-        _typo_tokenizer = T5Tokenizer.from_pretrained(model_name)
-        _typo_model = T5ForConditionalGeneration.from_pretrained(model_name)
-        _typo_model.eval()  # Set to evaluation mode
-    return _typo_model, _typo_tokenizer
+def _get_quantulum_parser():
+    """Lazy load quantulum3 parser to avoid slow import."""
+    global _quantulum_parser
+    if _quantulum_parser is None:
+        from quantulum3 import parser
+        _quantulum_parser = parser
+    return _quantulum_parser
+
+
+def _get_spell_checker():
+    """Lazy load spell checker for typo correction."""
+    global _spell_checker
+    if _spell_checker is None:
+        try:
+            from spellchecker import SpellChecker
+            _spell_checker = SpellChecker()
+        except ImportError:
+            # Fallback: return None if pyspellchecker not available
+            _spell_checker = None
+    return _spell_checker
 
 
 def _normalize_units(text: str) -> str:
     """Normalize units using quantulum3 parser."""
+    # Skip unit normalization for pure numbers (e.g., "123 456")
+    # Only normalize if there are actual unit words (lbs, ft, kg, etc.)
+    if not re.search(r'\b(lbs?|pounds?|ft|feet|inches?|kg|grams?|oz|ounces?|ml|l|liters?|cm|meters?|yards?|miles?|km|degrees?|°)\b', text, re.IGNORECASE):
+        return text
+    
     try:
-        # Parse quantities from text
+        # Parse quantities from text (lazy load parser)
+        parser = _get_quantulum_parser()
         quantities = parser.parse(text)
         # Replace found quantities with normalized forms
         for quantity in quantities:
@@ -128,8 +161,29 @@ def _normalize_units(text: str) -> str:
             # Get normalized unit name
             if quantity.unit:
                 unit_name = quantity.unit.name
+                # Handle value - it might be a list or single value
+                if isinstance(quantity.value, list):
+                    # If value is a list, take the first (most likely) value
+                    value = quantity.value[0] if quantity.value else None
+                else:
+                    value = quantity.value
+                
+                # Skip if value is None, 0, or if unit is dimensionless (parsing error)
+                if value is None or value == 0:
+                    continue
+                
+                # Skip dimensionless units (like "0 dimensionless" from parsing errors)
+                if 'dimensionless' in unit_name.lower():
+                    continue
+                
                 # Format: value + unit name
-                normalized = f"{quantity.value} {unit_name}"
+                # Use integer if it's a whole number, otherwise use float
+                if isinstance(value, float) and value.is_integer():
+                    value_str = str(int(value))
+                else:
+                    value_str = str(value)
+                
+                normalized = f"{value_str} {unit_name}"
                 # Replace original with normalized (case-insensitive)
                 text = re.sub(
                     re.escape(original),
@@ -158,10 +212,98 @@ def _remove_filler_words(text: str) -> str:
     return ' '.join(filtered_words)
 
 
+def _expand_contractions(text: str) -> str:
+    """
+    Expand contractions to their full forms.
+    Must run before punctuation removal to catch apostrophes.
+    """
+    # Dictionary of contractions to full forms
+    contractions = {
+        r"it's\b": "it is",
+        r"it'll\b": "it will",
+        r"it'd\b": "it would",
+        r"don't\b": "do not",
+        r"doesn't\b": "does not",
+        r"didn't\b": "did not",
+        r"won't\b": "will not",
+        r"wouldn't\b": "would not",
+        r"couldn't\b": "could not",
+        r"can't\b": "cannot",
+        r"cannot\b": "cannot",  # Already full
+        r"shouldn't\b": "should not",
+        r"mustn't\b": "must not",
+        r"isn't\b": "is not",
+        r"aren't\b": "are not",
+        r"wasn't\b": "was not",
+        r"weren't\b": "were not",
+        r"hasn't\b": "has not",
+        r"haven't\b": "have not",
+        r"hadn't\b": "had not",
+        r"i'm\b": "i am",
+        r"i've\b": "i have",
+        r"i'll\b": "i will",
+        r"i'd\b": "i would",
+        r"you're\b": "you are",
+        r"you've\b": "you have",
+        r"you'll\b": "you will",
+        r"you'd\b": "you would",
+        r"he's\b": "he is",
+        r"she's\b": "she is",
+        r"we're\b": "we are",
+        r"we've\b": "we have",
+        r"we'll\b": "we will",
+        r"we'd\b": "we would",
+        r"they're\b": "they are",
+        r"they've\b": "they have",
+        r"they'll\b": "they will",
+        r"they'd\b": "they would",
+        r"that's\b": "that is",
+        r"that'll\b": "that will",
+        r"that'd\b": "that would",
+        r"there's\b": "there is",
+        r"there'll\b": "there will",
+        r"there'd\b": "there would",
+        r"here's\b": "here is",
+        r"what's\b": "what is",
+        r"what'll\b": "what will",
+        r"what'd\b": "what would",
+        r"who's\b": "who is",
+        r"who'll\b": "who will",
+        r"who'd\b": "who would",
+        r"where's\b": "where is",
+        r"where'll\b": "where will",
+        r"where'd\b": "where would",
+        r"when's\b": "when is",
+        r"when'll\b": "when will",
+        r"when'd\b": "when would",
+        r"why's\b": "why is",
+        r"why'll\b": "why will",
+        r"why'd\b": "why would",
+        r"how's\b": "how is",
+        r"how'll\b": "how will",
+        r"how'd\b": "how would",
+        r"let's\b": "let us",
+        # Note: We don't expand possessive 's (e.g., "John's") as it's not a contraction
+        # Only expand 's when it's clearly a contraction (handled above)
+        r"'re\b": " are",
+        r"'ve\b": " have",
+        r"'ll\b": " will",
+        r"'d\b": " would",
+        r"n't\b": " not",  # General negation (catch-all for others)
+    }
+    
+    # Apply contractions (case-insensitive since text is already lowercased)
+    # Process longer patterns first to avoid partial matches
+    for contraction_pattern, full_form in contractions.items():
+        text = re.sub(contraction_pattern, full_form, text, flags=re.IGNORECASE)
+    
+    return text
+
+
 def _remove_unnecessary_punctuation(text: str) -> str:
     """
     Remove unnecessary punctuation using text patterns.
-    Preserves periods for abbreviations/titles, apostrophes in contractions.
+    Note: Contractions should already be expanded before this step.
     """
     # Pattern 1: Remove excessive punctuation (multiple consecutive)
     text = re.sub(r'[!?]{2,}', ' ', text)  # Multiple ! or ?
@@ -197,42 +339,58 @@ def _remove_unnecessary_punctuation(text: str) -> str:
 
 def _fix_common_typos(text: str) -> str:
     """
-    Fix typos using T5 seq2seq model for context-aware correction.
-    Uses text-to-text format: "fix typo: <text>"
+    Fix typos using spell checker for word-level correction.
+    Only corrects words that are clearly misspelled, preserving context.
     """
     if not text or len(text.strip()) == 0:
         return text
 
     try:
-        model, tokenizer = _get_typo_model()
-        device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-        model.to(device)
+        spell_checker = _get_spell_checker()
+        if spell_checker is None:
+            # If spell checker not available, return original text
+            return text
 
-        # Format input for T5 (text-to-text format)
-        # Can be adjusted based on fine-tuning: e.g., "correct: " or "fix: "
-        input_text = f"fix typo: {text}"
-        inputs = tokenizer.encode(
-            input_text,
-            return_tensors='pt',
-            max_length=512,
-            truncation=True
-        ).to(device)
+        # Tokenize text while preserving structure
+        try:
+            words = nltk.word_tokenize(text)
+        except LookupError:
+            words = text.split()
 
-        # Generate correction
-        with torch.no_grad():
-            outputs = model.generate(
-                inputs,
-                max_length=512,
-                num_beams=2,
-                early_stopping=True,
-                do_sample=False
-            )
+        corrected_words = []
+        for word in words:
+            # Skip punctuation and numbers
+            if word in string.punctuation or word.isdigit():
+                corrected_words.append(word)
+                continue
 
-        # Decode the corrected text
-        corrected = tokenizer.decode(outputs[0], skip_special_tokens=True)
-        return corrected.strip()
+            # Check if word is misspelled (case-insensitive)
+            word_lower = word.lower()
+            # Check if word is in dictionary
+            if word_lower in spell_checker:
+                # Word is in dictionary, keep original case
+                corrected_words.append(word)
+            else:
+                # Word is misspelled, try to correct it
+                correction = spell_checker.correction(word_lower)
+                if correction and correction != word_lower:
+                    # Only apply correction if it's different and makes sense
+                    # Preserve original case pattern
+                    if word[0].isupper():
+                        correction = correction.capitalize()
+                    corrected_words.append(correction)
+                else:
+                    # No good correction found, keep original
+                    corrected_words.append(word)
+
+        # Rejoin words, handling spacing around punctuation
+        result = ' '.join(corrected_words)
+        # Fix spacing around punctuation
+        result = re.sub(r'\s+([.,!?;:])', r'\1', result)
+        result = re.sub(r'([.,!?;:])\s*([.,!?;:])', r'\1\2', result)
+        return result
     except Exception:
-        # If model fails, return original text
+        # If spell checker fails, return original text
         return text
 
 
@@ -248,6 +406,51 @@ def _get_wordnet_pos(tag: str) -> str:
         return wordnet.ADV
     else:
         return wordnet.NOUN  # Default to noun
+
+
+def _expand_abbreviations(text: str) -> str:
+    """
+    Expand common abbreviations to their full forms.
+    Handles titles and common abbreviations.
+    Must run before punctuation removal to catch abbreviations with periods.
+    """
+    # Dictionary of abbreviations to full forms
+    # Patterns match both with and without periods, and word boundaries
+    abbreviations = {
+        r'\bmr\.?\b': 'mister',
+        r'\bmrs\.?\b': 'missus',
+        r'\bms\.?\b': 'miss',
+        r'\bmiss\b': 'miss',  # Already full, but keep for consistency
+        r'\bdr\.?\b': 'doctor',
+        r'\bprof\.?\b': 'professor',
+        r'\brev\.?\b': 'reverend',
+        r'\bsr\.?\b': 'senior',
+        r'\bjr\.?\b': 'junior',
+        r'\binc\.?\b': 'incorporated',
+        r'\bltd\.?\b': 'limited',
+        r'\betc\.?\b': 'etcetera',
+        r'\bvs\.?\b': 'versus',
+        r'\bapprox\.?\b': 'approximately',
+        r'\bst\.?\b': 'saint',
+    }
+    
+    # Apply abbreviations (case-insensitive since text is already lowercased)
+    # Process in order - longer patterns first to avoid partial matches
+    for abbrev_pattern, full_form in abbreviations.items():
+        text = re.sub(abbrev_pattern, full_form, text, flags=re.IGNORECASE)
+    
+    # Handle special cases that might conflict with units
+    # Only expand "ft" if it's not part of a measurement (e.g., "2 ft" should stay as unit)
+    # Match "ft" or "ft." only when not preceded by a number
+    text = re.sub(r'(?<!\d)\bft\.?\b(?!\s*\d)', 'foot', text, flags=re.IGNORECASE)
+    
+    # Handle "min" and "max" - be careful not to expand in measurements
+    # Only expand if not part of a number pattern
+    text = re.sub(r'\bmin\.?\b(?!\s*\d)', 'minute', text, flags=re.IGNORECASE)
+    text = re.sub(r'\bmax\.?\b(?!\s*\d)', 'maximum', text, flags=re.IGNORECASE)
+    text = re.sub(r'\bavg\.?\b(?!\s*\d)', 'average', text, flags=re.IGNORECASE)
+    
+    return text
 
 
 def _lemmatize_text(text: str) -> str:
@@ -288,19 +491,28 @@ def _clean_text(text: str) -> str:
     # Step 1: Trim whitespace
     text = text.strip()
 
-    # Step 2: Unit normalization
+    # Step 2: Lowercase everything
+    text = text.lower()
+
+    # Step 3: Expand abbreviations (before punctuation removal)
+    text = _expand_abbreviations(text)
+
+    # Step 4: Expand contractions (before punctuation removal)
+    text = _expand_contractions(text)
+
+    # Step 5: Unit normalization
     text = _normalize_units(text)
 
-    # Step 3: Remove filler words
+    # Step 6: Remove filler words
     text = _remove_filler_words(text)
 
-    # Step 4: Remove unnecessary punctuation
+    # Step 7: Remove unnecessary punctuation
     text = _remove_unnecessary_punctuation(text)
 
-    # Step 5: Fix common typos
+    # Step 8: Fix common typos
     text = _fix_common_typos(text)
 
-    # Step 6: Lemmatization (more accurate than stemming for e-commerce)
+    # Step 9: Lemmatization (more accurate than stemming for e-commerce)
     text = _lemmatize_text(text)
 
     # Final trim
