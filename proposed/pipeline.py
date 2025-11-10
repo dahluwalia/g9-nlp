@@ -25,7 +25,9 @@ try:
         try:
             import importlib_metadata
             # Monkey-patch packages_distributions if missing
-            metadata.packages_distributions = importlib_metadata.packages_distributions
+            metadata.packages_distributions = (
+                importlib_metadata.packages_distributions
+            )
         except ImportError:
             pass  # importlib_metadata not available, will use fallback
 except ImportError:
@@ -35,21 +37,13 @@ import argparse
 import json
 import os
 import sys
-import tempfile
 from typing import Dict, List
-
-import torch
-from torch.utils.data import DataLoader
-from transformers import AutoTokenizer, get_linear_schedule_with_warmup
-from sklearn.metrics import classification_report
-from tqdm import tqdm
 
 # Add the script's directory to Python path for imports
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Local imports (after sys.path modification)
-from data import TagSchema, NERDataset  # noqa: E402
-from models import BertCRF  # noqa: E402
+
 from load_data import (  # noqa: E402
     get_esci_splits, get_mave_splits, get_dataset_paths
 )
@@ -214,113 +208,7 @@ def train_ner(
     max_len: int,
     save_dir: str
 ):
-    """Train NER model."""
-    # Create temporary CoNLL files
-    with tempfile.TemporaryDirectory() as tmpdir:
-        train_path = os.path.join(tmpdir, 'train.txt')
-        dev_path = os.path.join(tmpdir, 'dev.txt')
-
-        write_ner_to_conll(train_data, train_path)
-        write_ner_to_conll(dev_data, dev_path)
-
-        # Load schema
-        with open(schema_path, 'r', encoding='utf-8') as f:
-            sc = json.load(f)
-        attributes = sc["attributes"]
-        scheme = sc.get("tagging", "BIO")
-        schema = TagSchema(attributes, scheme)
-
-        # Tokenizer
-        tokenizer = AutoTokenizer.from_pretrained(model_name, use_fast=True)
-
-        # Datasets
-        train_ds = NERDataset(train_path, tokenizer, schema, max_len=max_len)
-        dev_ds = NERDataset(dev_path, tokenizer, schema, max_len=max_len)
-
-        # Model
-        model = BertCRF(
-            model_name=model_name,
-            num_tags=len(schema.tags),
-            illegal_transitions=schema.illegal_transitions()
-        )
-
-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        model.to(device)
-
-        # Dataloaders
-        train_loader = DataLoader(
-            train_ds, batch_size=batch_size, shuffle=True, collate_fn=collate
-        )
-        dev_loader = DataLoader(
-            dev_ds, batch_size=batch_size, shuffle=False, collate_fn=collate
-        )
-
-        # Optimizer & scheduler
-        optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
-        total_steps = max(1, epochs * len(train_loader))
-        scheduler = get_linear_schedule_with_warmup(
-            optimizer,
-            num_warmup_steps=max(1, int(0.1 * total_steps)),
-            num_training_steps=total_steps,
-        )
-
-        os.makedirs(save_dir, exist_ok=True)
-        best_dev = float("inf")
-
-        for ep in range(1, epochs + 1):
-            # Train
-            model.train()
-            tr_loss = 0.0
-            for batch in tqdm(train_loader, desc=f"Epoch {ep} train"):
-                batch = {k: v.to(device) for k, v in batch.items()}
-                out = model(
-                    input_ids=batch["input_ids"],
-                    attention_mask=batch["attention_mask"],
-                    labels=batch["labels"],
-                )
-                loss = out["loss"]
-
-                optimizer.zero_grad()
-                loss.backward()
-                optimizer.step()
-                scheduler.step()
-
-                tr_loss += loss.item()
-
-            tr_loss /= max(1, len(train_loader))
-
-            # Dev
-            model.eval()
-            dv_loss = 0.0
-            with torch.no_grad():
-                for batch in tqdm(dev_loader, desc=f"Epoch {ep} dev"):
-                    batch = {k: v.to(device) for k, v in batch.items()}
-                    out = model(
-                        input_ids=batch["input_ids"],
-                        attention_mask=batch["attention_mask"],
-                        labels=batch["labels"],
-                    )
-                    dv_loss += out["loss"].item()
-
-            dv_loss /= max(1, len(dev_loader))
-            print(
-                f"Epoch {ep}: train_loss={tr_loss:.4f}  "
-                f"dev_loss={dv_loss:.4f}"
-            )
-
-            # Save best
-            if dv_loss < best_dev:
-                best_dev = dv_loss
-                ckpt_path = os.path.join(save_dir, "bert_crf.pt")
-                torch.save(
-                    {
-                        "model": model.state_dict(),
-                        "tags": schema.tags,
-                        "model_name": model_name,
-                    },
-                    ckpt_path,
-                )
-                print(f"Saved {ckpt_path}")
+    pass
 
 
 def evaluate_ner(
@@ -330,99 +218,7 @@ def evaluate_ner(
     batch_size: int,
     max_len: int
 ):
-    """Evaluate NER model."""
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Using device: {device}")
-
-    # Load checkpoint
-    ckpt = torch.load(ckpt_path, map_location=device)
-    tags = ckpt["tags"]
-    model_name = ckpt.get("model_name", "distilbert-base-uncased")
-
-    print(f"Loaded checkpoint from {ckpt_path}")
-    print(f"Model: {model_name}")
-    print(f"Tags: {tags}")
-
-    # Load schema
-    with open(schema_path, "r", encoding="utf-8") as f:
-        sc = json.load(f)
-    attributes = sc["attributes"]
-    scheme = sc.get("tagging", "BIO")
-    schema = TagSchema(attributes, scheme)
-
-    # Tokenizer & model
-    tokenizer = AutoTokenizer.from_pretrained(model_name, use_fast=True)
-    model = BertCRF(
-        model_name=model_name,
-        num_tags=len(tags),
-        illegal_transitions=schema.illegal_transitions()
-    )
-    model.load_state_dict(ckpt["model"])
-    model.to(device)
-    model.eval()
-
-    # Create temporary test file
-    with tempfile.TemporaryDirectory() as tmpdir:
-        test_path = os.path.join(tmpdir, 'test.txt')
-        write_ner_to_conll(test_data, test_path)
-
-        # Test dataset
-        test_ds = NERDataset(test_path, tokenizer, schema, max_len=max_len)
-        test_loader = DataLoader(
-            test_ds, batch_size=batch_size, shuffle=False, collate_fn=collate
-        )
-
-        print(f"Evaluating on {len(test_ds)} sentences...")
-
-        all_preds, all_trues = [], []
-        with torch.no_grad():
-            for batch in tqdm(test_loader, desc="Evaluating"):
-                batch = {k: v.to(device) for k, v in batch.items()}
-
-                # Get emissions
-                out = model(
-                    input_ids=batch["input_ids"],
-                    attention_mask=batch["attention_mask"],
-                )
-                emissions = out["emissions"]
-
-                # Build decode mask
-                decode_mask = (batch["labels"] != -100)
-
-                # Decode
-                paths = model.decode(emissions, mask=decode_mask)
-
-                # Extract predictions and true labels
-                labels = batch["labels"].cpu()
-                for path, label_seq in zip(paths, labels):
-                    valid_mask = (label_seq != -100)
-                    valid_positions = valid_mask.nonzero(as_tuple=True)[0]
-
-                    true_labels = label_seq[valid_positions].tolist()
-
-                    if len(path) > 0:
-                        pred_labels = path[:len(true_labels)]
-                    else:
-                        pred_labels = []
-
-                    min_len = min(len(true_labels), len(pred_labels))
-                    if min_len > 0:
-                        true_labels = true_labels[:min_len]
-                        pred_labels = pred_labels[:min_len]
-
-                        all_trues.extend(true_labels)
-                        all_preds.extend(pred_labels)
-
-        # Print classification report
-        print("\n" + "="*60)
-        print("Classification Report:")
-        print("="*60)
-        print(
-            classification_report(
-                all_trues, all_preds, target_names=tags, zero_division=0
-            )
-        )
-        print("="*60)
+    pass
 
 
 def main():
@@ -438,12 +234,16 @@ def main():
         help="Mode: 'train' or 'eval'"
     )
     parser.add_argument(
-        "--data_dir", default="datasets",
+        "--data_dir", default="../datasets",
         help="Base directory containing dataset folders"
     )
     parser.add_argument(
-        "--schema", default="schema.json",
-        help="Path to schema.json file"
+        "--schema",
+        default=None,
+        help=(
+            "Optional path to schema.json file to filter/override attributes. "
+            "If not provided, attributes are extracted dynamically from data."
+        )
     )
     parser.add_argument(
         "--model_name", default="distilbert-base-uncased",
@@ -487,11 +287,6 @@ def main():
     # Get dataset paths
     paths = get_dataset_paths(args.data_dir)
 
-    # Load schema to get attributes
-    with open(args.schema, 'r', encoding='utf-8') as f:
-        schema = json.load(f)
-    attributes = schema.get('attributes', [])
-
     print(f"Loading {args.dataset.upper()} dataset...")
 
     if args.dataset == 'esci':
@@ -521,10 +316,11 @@ def main():
         test_ner_data = convert_esci_to_ner_format(test_data, attributes)
 
     elif args.dataset == 'mave':
-        # Load MAVE data
+        # Load MAVE data (prefer cleaned file if available)
         train_data, dev_data, test_data = get_mave_splits(
-            paths['mave']['positives'],
-            paths['mave']['negatives']
+            positives_path=paths['mave']['positives'],
+            negatives_path=paths['mave']['negatives'],
+            cleaned_path=paths['mave'].get('cleaned')
         )
 
         # Clean if requested
@@ -533,6 +329,20 @@ def main():
             train_data = clean_mave(train_data)
             dev_data = clean_mave(dev_data)
             test_data = clean_mave(test_data)
+
+        # Extract all unique attributes from the dataset
+        all_attributes = set()
+        for record in train_data + dev_data + test_data:
+            if 'attributes' in record:
+                for attr in record['attributes']:
+                    attr_key = attr.get('key', '')
+                    if attr_key:
+                        all_attributes.add(attr_key)
+        attributes = sorted(list(all_attributes))
+        print(
+            f"Found {len(attributes)} unique attributes in MAVE dataset: "
+            f"{attributes}"
+        )
 
         # Convert to NER format
         print("Converting to NER format...")

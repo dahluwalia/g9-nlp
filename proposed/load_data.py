@@ -208,8 +208,9 @@ def load_mave_dataset(
 
 
 def get_mave_splits(
-    positives_path: str,
+    positives_path: Optional[str] = None,
     negatives_path: Optional[str] = None,
+    cleaned_path: Optional[str] = None,
     train_ratio: float = 0.8,
     dev_ratio: float = 0.1,
     random_state: int = 42
@@ -218,8 +219,9 @@ def get_mave_splits(
     Get train/dev/test splits for MAVE dataset.
 
     Args:
-        positives_path: Path to mave_positives_labels.jsonl
-        negatives_path: Optional path to mave_negatives_labels.jsonl
+        positives_path: Path to mave_positives_labels.jsonl (legacy format)
+        negatives_path: Optional path to mave_negatives_labels.jsonl (legacy)
+        cleaned_path: Path to cleaned MAVE file with paragraphs (new format)
         train_ratio: Ratio of data for training (default 0.8)
         dev_ratio: Ratio of data for dev (default 0.1, test gets remainder)
         random_state: Random seed for reproducibility
@@ -227,7 +229,27 @@ def get_mave_splits(
     Returns:
         Tuple of (train_data, dev_data, test_data) lists
     """
-    data = load_mave_dataset(positives_path, negatives_path)
+    # Prefer cleaned files if provided, otherwise use label files
+    if cleaned_path:
+        if isinstance(cleaned_path, dict):
+            # Multiple cleaned files (positives and negatives)
+            if 'positives' in cleaned_path and 'negatives' in cleaned_path:
+                data = load_mave_jsonl(cleaned_path['positives'])
+                if Path(cleaned_path['negatives']).exists():
+                    negatives = load_mave_jsonl(cleaned_path['negatives'])
+                    data.extend(negatives)
+            elif 'cleaned' in cleaned_path:
+                # Single cleaned file
+                data = load_mave_jsonl(cleaned_path['cleaned'])
+            else:
+                data = load_mave_dataset(positives_path, negatives_path)
+        elif Path(cleaned_path).exists():
+            # Single cleaned file path (string)
+            data = load_mave_jsonl(cleaned_path)
+        else:
+            data = load_mave_dataset(positives_path, negatives_path)
+    else:
+        data = load_mave_dataset(positives_path, negatives_path)
 
     # First split: train vs (dev + test)
     train_size = train_ratio
@@ -260,16 +282,50 @@ def get_dataset_paths(base_dir: str = "datasets") -> Dict[str, Dict[str, str]]:
         Dictionary with dataset paths
     """
     base = Path(base_dir)
-    esci_examples = base / 'esci' / 'shopping_queries_dataset_examples.parquet'
-    esci_products = base / 'esci' / 'shopping_queries_dataset_products.parquet'
+    esci_examples = (
+        base / 'esci' / 'shopping_queries_dataset_examples.parquet'
+    )
+    esci_products = (
+        base / 'esci' / 'shopping_queries_dataset_products.parquet'
+    )
+
+    # Check for cleaned MAVE files first
+    # (from clean_amazon_product_metadata_main.sh)
+    # The script outputs to reproduce/ folder
+    mave_reproduce_pos = base / 'mave' / 'reproduce' / 'mave_positives.jsonl'
+    mave_reproduce_neg = base / 'mave' / 'reproduce' / 'mave_negatives.jsonl'
+    mave_cleaned = (
+        base / 'mave' / 'cleaned_amazon_product_metadata.jsonl'
+    )
+    mave_positives = (
+        base / 'mave' / 'labels' / 'mave_positives_labels.jsonl'
+    )
+    mave_negatives = (
+        base / 'mave' / 'labels' / 'mave_negatives_labels.jsonl'
+    )
+
+    # Use cleaned files if they exist (combine positives and negatives)
+    # Otherwise fall back to label files
+    if mave_reproduce_pos.exists() and mave_reproduce_neg.exists():
+        # Return both paths - we'll combine them in get_mave_splits
+        mave_data_paths = {
+            'positives': str(mave_reproduce_pos),
+            'negatives': str(mave_reproduce_neg)
+        }
+    elif mave_cleaned.exists():
+        mave_data_paths = {'cleaned': str(mave_cleaned)}
+    else:
+        mave_data_paths = None
+
     return {
         'esci': {
             'examples': str(esci_examples),
             'products': str(esci_products)
         },
         'mave': {
-            'positives': str(base / 'mave' / 'mave_positives_labels.jsonl'),
-            'negatives': str(base / 'mave' / 'mave_negatives_labels.jsonl')
+            'cleaned': mave_data_paths,  # Cleaned files from metadata
+            'positives': str(mave_positives),
+            'negatives': str(mave_negatives)
         }
     }
 

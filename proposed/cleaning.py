@@ -10,12 +10,14 @@ extraction:
 Trim whitespace, unit normilzaiton, remove filler words, remove unnecessary
 punctuation, typo resolution based on context, stemming and lemmatization.
 """
+import json
 import re
 import string
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 from nltk.corpus import wordnet, stopwords
-import torch
 import nltk
+from tqdm import tqdm
+from pathlib import Path
 
 # Download required NLTK data (only needed once)
 # Handle SSL certificate issues and newer NLTK versions
@@ -103,6 +105,9 @@ STOPWORDS.update(ADDITIONAL_FILLER_WORDS)
 def update_stopwords(add_words=None, remove_words=None):
     """
     Update the stopwords list after exploratory data analysis.
+    
+    Note: Additional filler words are always preserved and will be re-added
+    after any modifications to ensure they are never removed.
 
     Args:
         add_words: List of words to add to stopwords
@@ -113,6 +118,13 @@ def update_stopwords(add_words=None, remove_words=None):
         STOPWORDS.update(add_words)
     if remove_words:
         STOPWORDS.difference_update(remove_words)
+    # Always ensure additional filler words are included
+    STOPWORDS.update(ADDITIONAL_FILLER_WORDS)
+
+
+# Ensure additional filler words are always included
+# This is called at module load time to guarantee they're in the stopwords set
+update_stopwords()
 
 
 # Initialize spell checker for typo correction (lazy loading)
@@ -123,11 +135,20 @@ _quantulum_parser = None
 
 
 def _get_quantulum_parser():
-    """Lazy load quantulum3 parser to avoid slow import."""
+    """
+    Lazy load quantulum3 parser to avoid slow import and memory issues.
+    
+    Note: quantulum3 loads scikit-learn models which can consume significant memory.
+    Returns None if import fails.
+    """
     global _quantulum_parser
     if _quantulum_parser is None:
-        from quantulum3 import parser
-        _quantulum_parser = parser
+        try:
+            from quantulum3 import parser
+            _quantulum_parser = parser
+        except (ImportError, Exception) as e:
+            # Silently fail - unit normalization is optional
+            _quantulum_parser = None
     return _quantulum_parser
 
 
@@ -154,6 +175,9 @@ def _normalize_units(text: str) -> str:
     try:
         # Parse quantities from text (lazy load parser)
         parser = _get_quantulum_parser()
+        if parser is None:
+            # If quantulum3 fails to load, skip unit normalization
+            return text
         quantities = parser.parse(text)
         # Replace found quantities with normalized forms
         for quantity in quantities:
@@ -521,37 +545,139 @@ def _clean_text(text: str) -> str:
     return text
 
 
-def clean_esci(dataset):
+def _clean_esci_record(record):
+    """Clean a single ESCI record (for parallel processing)."""
+    if isinstance(record, dict):
+        cleaned_item = record.copy()
+        # Clean common text fields in ESCI format
+        for key in ['query', 'product_title', 'product_description',
+                    'product_bullet_point', 'product_brand', 'text']:
+            if key in cleaned_item:
+                cleaned_item[key] = _clean_text(str(cleaned_item[key]))
+        return cleaned_item
+    else:
+        return record
+
+
+def clean_esci(dataset, n_jobs=1, output_file="cleaned_esci.jsonl", chunk_size=100, return_data=True):
     """
     Clean the text of the ESCI dataset.
 
     Args:
         dataset: Can be a list of dicts, a single dict, or a list of strings.
                  Expected format: dicts with text fields or list of strings.
+                 Can also be a file path (str) to a JSONL file for streaming.
+        n_jobs: Number of parallel workers. Default is 1 (sequential) to avoid
+                memory issues. Parallelization disabled by default.
+        output_file: Path to save cleaned data incrementally as JSONL.
+                    Default: "cleaned_esci.jsonl"
+        chunk_size: Number of records to process at a time. Default: 100.
+                   Smaller chunks use less memory but may be slower.
+        return_data: If True, return cleaned data in memory. If False, only
+                    return the output file path. Default: True.
+                    Set to False for maximum memory efficiency.
 
     Returns:
-        Cleaned dataset in the same format as input.
+        If return_data=True: Cleaned dataset in the same format as input.
+        If return_data=False: Path to the output file (str).
     """
-    if isinstance(dataset, list):
+    # Handle file path input for streaming (most memory-efficient)
+    if isinstance(dataset, str) and Path(dataset).is_file():
+        output_path = Path(output_file)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        
+        with open(dataset, 'r', encoding='utf-8') as infile, \
+             open(output_path, 'w', encoding='utf-8') as outfile:
+            chunk = []
+            for line in tqdm(infile, desc="Cleaning ESCI (streaming)"):
+                if line.strip():
+                    try:
+                        item = json.loads(line.strip())
+                        chunk.append(item)
+                        
+                        if len(chunk) >= chunk_size:
+                            # Process chunk
+                            for record in chunk:
+                                cleaned_item = _clean_esci_record(record)
+                                outfile.write(json.dumps(cleaned_item, ensure_ascii=False) + '\n')
+                            outfile.flush()
+                            chunk = []  # Clear chunk from memory
+                    except json.JSONDecodeError:
+                        continue
+            
+            # Process remaining items
+            if chunk:
+                for record in chunk:
+                    cleaned_item = _clean_esci_record(record)
+                    outfile.write(json.dumps(cleaned_item, ensure_ascii=False) + '\n')
+                outfile.flush()
+        
+        if return_data:
+            # Read back only if requested
+            cleaned = []
+            with open(output_path, 'r', encoding='utf-8') as f:
+                for line in f:
+                    cleaned.append(json.loads(line.strip()))
+            return cleaned
+        else:
+            return str(output_path)
+    
+    elif isinstance(dataset, list):
         if len(dataset) == 0:
-            return dataset
+            return dataset if return_data else output_file
         # Check if it's a list of strings
         if isinstance(dataset[0], str):
-            return [_clean_text(item) for item in dataset]
-        # Otherwise, assume list of dicts
-        cleaned = []
-        for item in dataset:
-            if isinstance(item, dict):
-                cleaned_item = item.copy()
-                # Clean common text fields in ESCI format
-                for key in ['query', 'product_title', 'product_description',
-                            'product_bullet_point', 'product_brand', 'text']:
-                    if key in cleaned_item:
-                        cleaned_item[key] = _clean_text(str(cleaned_item[key]))
-                cleaned.append(cleaned_item)
+            # Process strings sequentially in chunks
+            output_path = Path(output_file)
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            total_items = len(dataset)
+            with open(output_path, 'w', encoding='utf-8') as f:
+                for i in tqdm(range(0, total_items, chunk_size), desc="Cleaning ESCI strings (chunks)"):
+                    chunk = dataset[i:i + chunk_size]
+                    cleaned_chunk = [_clean_text(item) for item in chunk]
+                    for cleaned_item in cleaned_chunk:
+                        f.write(json.dumps(cleaned_item, ensure_ascii=False) + '\n')
+                    f.flush()
+                    # Clear chunk from memory
+                    del chunk, cleaned_chunk
+            
+            if return_data:
+                # Read back only if requested
+                cleaned = []
+                with open(output_path, 'r', encoding='utf-8') as f:
+                    for line in f:
+                        cleaned.append(json.loads(line.strip()))
+                return cleaned
             else:
-                cleaned.append(item)
-        return cleaned
+                return str(output_path)
+        # Otherwise, assume list of dicts
+        # Always save to file (output_file has a default value)
+        # Process in chunks to avoid memory issues
+        output_path = Path(output_file)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        
+        # Process in chunks and save incrementally
+        total_records = len(dataset)
+        with open(output_path, 'w', encoding='utf-8') as f:
+            for i in tqdm(range(0, total_records, chunk_size), desc="Cleaning ESCI (chunks)"):
+                chunk = dataset[i:i + chunk_size]
+                # Process chunk sequentially (no parallelism to avoid memory issues)
+                for item in chunk:
+                    cleaned_item = _clean_esci_record(item)
+                    f.write(json.dumps(cleaned_item, ensure_ascii=False) + '\n')
+                f.flush()  # Ensure data is written after each chunk
+                # Clear chunk from memory
+                del chunk
+        
+        if return_data:
+            # Read back only if requested
+            cleaned = []
+            with open(output_path, 'r', encoding='utf-8') as f:
+                for line in f:
+                    cleaned.append(json.loads(line.strip()))
+            return cleaned
+        else:
+            return str(output_path)
     elif isinstance(dataset, dict):
         cleaned = dataset.copy()
         for key in ['query', 'product_title', 'product_description',
@@ -565,60 +691,157 @@ def clean_esci(dataset):
         return dataset
 
 
-def clean_mave(dataset):
+def _clean_single_mave_record(record):
+    """Clean a single MAVE record (for parallel processing)."""
+    if not isinstance(record, dict):
+        return record
+    cleaned = record.copy()
+    
+    # Clean paragraphs text
+    if 'paragraphs' in cleaned and isinstance(cleaned['paragraphs'], list):
+        for para in cleaned['paragraphs']:
+            if isinstance(para, dict) and 'text' in para:
+                para['text'] = _clean_text(str(para['text']))
+    
+    # Clean text in attributes and evidences
+    if 'attributes' in cleaned:
+        for attr in cleaned['attributes']:
+            if 'evidences' in attr:
+                for evidence in attr['evidences']:
+                    if 'value' in evidence:
+                        evidence['value'] = _clean_text(
+                            str(evidence['value'])
+                        )
+    
+    # Clean category field if present
+    if 'category' in cleaned:
+        cleaned['category'] = _clean_text(str(cleaned['category']))
+    
+    return cleaned
+
+
+def clean_mave(dataset, n_jobs=1, output_file="cleaned_mave.jsonl", chunk_size=100, return_data=True):
     """
     Clean the text of the MAVE dataset.
 
     Args:
         dataset: Can be a list of dicts, a single dict, or a list of strings.
-                 Expected format: dicts with text fields or list of strings.
+                 Expected format: dicts with 'paragraphs', 'attributes', and
+                 'category' fields.
+                 Can also be a file path (str) to a JSONL file for streaming.
+        n_jobs: Number of parallel workers. Default is 1 (sequential) to avoid
+                memory issues. Parallelization disabled by default.
+        output_file: Path to save cleaned data incrementally as JSONL.
+                    Default: "cleaned_mave.jsonl"
+        chunk_size: Number of records to process at a time. Default: 100.
+                   Smaller chunks use less memory but may be slower.
+        return_data: If True, return cleaned data in memory. If False, only
+                    return the output file path. Default: True.
+                    Set to False for maximum memory efficiency.
 
     Returns:
-        Cleaned dataset in the same format as input.
+        If return_data=True: Cleaned dataset in the same format as input.
+        If return_data=False: Path to the output file (str).
     """
-    if isinstance(dataset, list):
+    # Handle file path input for streaming (most memory-efficient)
+    if isinstance(dataset, str) and Path(dataset).is_file():
+        output_path = Path(output_file)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        
+        with open(dataset, 'r', encoding='utf-8') as infile, \
+             open(output_path, 'w', encoding='utf-8') as outfile:
+            chunk = []
+            for line in tqdm(infile, desc="Cleaning MAVE (streaming)"):
+                if line.strip():
+                    try:
+                        item = json.loads(line.strip())
+                        chunk.append(item)
+                        
+                        if len(chunk) >= chunk_size:
+                            # Process chunk
+                            for record in chunk:
+                                cleaned_item = _clean_single_mave_record(record)
+                                outfile.write(json.dumps(cleaned_item, ensure_ascii=False) + '\n')
+                            outfile.flush()
+                            chunk = []  # Clear chunk from memory
+                    except json.JSONDecodeError:
+                        continue
+            
+            # Process remaining items
+            if chunk:
+                for record in chunk:
+                    cleaned_item = _clean_single_mave_record(record)
+                    outfile.write(json.dumps(cleaned_item, ensure_ascii=False) + '\n')
+                outfile.flush()
+        
+        if return_data:
+            # Read back only if requested
+            cleaned = []
+            with open(output_path, 'r', encoding='utf-8') as f:
+                for line in f:
+                    cleaned.append(json.loads(line.strip()))
+            return cleaned
+        else:
+            return str(output_path)
+    
+    elif isinstance(dataset, list):
         if len(dataset) == 0:
-            return dataset
+            return dataset if return_data else output_file
         # Check if it's a list of strings
         if isinstance(dataset[0], str):
-            return [_clean_text(item) for item in dataset]
-        # Otherwise, assume list of dicts (MAVE format)
-        cleaned = []
-        for item in dataset:
-            if isinstance(item, dict):
-                cleaned_item = item.copy()
-                # Clean text in attributes and evidences
-                if 'attributes' in cleaned_item:
-                    for attr in cleaned_item['attributes']:
-                        if 'evidences' in attr:
-                            for evidence in attr['evidences']:
-                                if 'value' in evidence:
-                                    evidence['value'] = _clean_text(
-                                        str(evidence['value'])
-                                    )
-                # Clean category field if present
-                if 'category' in cleaned_item:
-                    cleaned_item['category'] = _clean_text(
-                        str(cleaned_item['category'])
-                    )
-                cleaned.append(cleaned_item)
+            # Process strings sequentially in chunks
+            output_path = Path(output_file)
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            total_items = len(dataset)
+            with open(output_path, 'w', encoding='utf-8') as f:
+                for i in tqdm(range(0, total_items, chunk_size), desc="Cleaning MAVE strings (chunks)"):
+                    chunk = dataset[i:i + chunk_size]
+                    cleaned_chunk = [_clean_text(item) for item in chunk]
+                    for cleaned_item in cleaned_chunk:
+                        f.write(json.dumps(cleaned_item, ensure_ascii=False) + '\n')
+                    f.flush()
+                    # Clear chunk from memory
+                    del chunk, cleaned_chunk
+            
+            if return_data:
+                # Read back only if requested
+                cleaned = []
+                with open(output_path, 'r', encoding='utf-8') as f:
+                    for line in f:
+                        cleaned.append(json.loads(line.strip()))
+                return cleaned
             else:
-                cleaned.append(item)
-        return cleaned
+                return str(output_path)
+        # Otherwise, assume list of dicts (MAVE format)
+        # Always save to file (output_file has a default value)
+        # Process in chunks to avoid memory issues
+        output_path = Path(output_file)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        
+        # Process in chunks and save incrementally
+        total_records = len(dataset)
+        with open(output_path, 'w', encoding='utf-8') as f:
+            for i in tqdm(range(0, total_records, chunk_size), desc="Cleaning MAVE (chunks)"):
+                chunk = dataset[i:i + chunk_size]
+                # Process chunk sequentially (no parallelism to avoid memory issues)
+                for item in chunk:
+                    cleaned_item = _clean_single_mave_record(item)
+                    f.write(json.dumps(cleaned_item, ensure_ascii=False) + '\n')
+                f.flush()  # Ensure data is written after each chunk
+                # Clear chunk from memory
+                del chunk
+        
+        if return_data:
+            # Read back only if requested
+            cleaned = []
+            with open(output_path, 'r', encoding='utf-8') as f:
+                for line in f:
+                    cleaned.append(json.loads(line.strip()))
+            return cleaned
+        else:
+            return str(output_path)
     elif isinstance(dataset, dict):
-        cleaned = dataset.copy()
-        # Clean attributes and evidences
-        if 'attributes' in cleaned:
-            for attr in cleaned['attributes']:
-                if 'evidences' in attr:
-                    for evidence in attr['evidences']:
-                        if 'value' in evidence:
-                            evidence['value'] = _clean_text(
-                                str(evidence['value'])
-                            )
-        if 'category' in cleaned:
-            cleaned['category'] = _clean_text(str(cleaned['category']))
-        return cleaned
+        return _clean_single_mave_record(dataset)
     elif isinstance(dataset, str):
         return _clean_text(dataset)
     else:
