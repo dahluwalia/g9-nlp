@@ -1,0 +1,9 @@
+{
+  "attributes": [
+    "PER",
+    "LOC",
+    "ORG",
+    "MISC"
+  ],
+  "tagging": "BIO"
+}
