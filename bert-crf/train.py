@@ -92,6 +92,7 @@ def main():
     parser.add_argument("--save_dir", default="ckpt", help="Directory to save model")
     parser.add_argument("--device", default="auto", help="Device: cuda/mps/cpu/auto")
     parser.add_argument("--no_bio_constraint", action="store_true", help="Disable BIO constraints in CRF")
+    parser.add_argument("--grad_accum_steps", type=int, default=1, help="Gradient accumulation steps (effective batch size = batch_size * grad_accum_steps)")
 
     args = parser.parse_args()
 
@@ -114,13 +115,36 @@ def main():
     print(f"\n[Tokenizer] Loading {args.model_name}")
     tokenizer = AutoTokenizer.from_pretrained(args.model_name, use_fast=True)
 
-    # Load datasets
+    # Build label vocabulary from both train and dev datasets
+    # This ensures all labels are included, even if they only appear in dev
+    print(f"\n[Data] Building label vocabulary from train and dev data...")
+    import json
+    from dataset import build_label_idx
+    
+    # Load both datasets to collect all labels
+    all_data = []
+    print(f"  Loading {args.train_file}...")
+    with open(args.train_file, 'r', encoding='utf-8') as f:
+        for line in f:
+            if line.strip():
+                all_data.append(json.loads(line))
+    
+    print(f"  Loading {args.dev_file}...")
+    with open(args.dev_file, 'r', encoding='utf-8') as f:
+        for line in f:
+            if line.strip():
+                all_data.append(json.loads(line))
+    
+    # Build label vocabulary from combined data
+    idx2labels, label2idx = build_label_idx(all_data)
+    
+    # Load datasets with the pre-built label mapping
     print(f"\n[Data] Loading training data...")
     train_dataset = NERDataset(
         file_path=args.train_file,
         tokenizer=tokenizer,
-        label2idx=None,
-        is_train=True,
+        label2idx=label2idx,
+        is_train=False,  # Don't rebuild labels, use provided mapping
         max_length=args.max_length
     )
 
@@ -128,7 +152,7 @@ def main():
     dev_dataset = NERDataset(
         file_path=args.dev_file,
         tokenizer=tokenizer,
-        label2idx=train_dataset.label2idx,  # Use same label mapping as training
+        label2idx=label2idx,  # Use same label mapping
         is_train=False,
         max_length=args.max_length
     )
@@ -152,8 +176,8 @@ def main():
     print(f"\n[Model] Creating BERT-CRF model...")
     model = BertCRF(
         bert_model_name=args.model_name,
-        label2idx=train_dataset.label2idx,
-        idx2labels=train_dataset.idx2labels,
+        label2idx=label2idx,
+        idx2labels=idx2labels,
         add_bio_constraint=not args.no_bio_constraint
     )
     model = model.to(device)
@@ -167,15 +191,15 @@ def main():
     print(f"  Dev size: {len(dev_dataset)}")
     print(f"  Batch size: {args.batch_size}")
     print(f"  Learning rate: {args.lr}")
-    print(f"  Label vocab size: {len(train_dataset.label2idx)}")
-    print(f"  Labels: {train_dataset.idx2labels}\n")
+    print(f"  Label vocab size: {len(label2idx)}")
+    print(f"  Labels: {idx2labels}\n")
 
     best_dev_loss = float('inf')
     best_model_state = None
 
     for epoch in range(1, args.epochs + 1):
         # Train
-        train_loss, train_loss_per_token = train_epoch(model, train_loader, optimizer, device, epoch)
+        train_loss, train_loss_per_token = train_epoch(model, train_loader, optimizer, device, epoch, args.grad_accum_steps)
 
         # Evaluate
         dev_loss, dev_loss_per_token = evaluate(model, dev_loader, device, epoch)
@@ -190,8 +214,8 @@ def main():
             best_dev_loss = dev_loss
             best_model_state = {
                 'model_state_dict': model.state_dict(),
-                'label2idx': train_dataset.label2idx,
-                'idx2labels': train_dataset.idx2labels,
+                'label2idx': label2idx,
+                'idx2labels': idx2labels,
                 'model_name': args.model_name,
                 'epoch': epoch,
                 'dev_loss': dev_loss

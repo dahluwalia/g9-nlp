@@ -30,6 +30,10 @@ class BertCRF(nn.Module):
         # BERT encoder
         print(f"[Model Info] Loading BERT model: {bert_model_name}")
         self.bert = AutoModel.from_pretrained(bert_model_name, return_dict=True)
+        # Enable gradient checkpointing to save memory
+        if hasattr(self.bert, 'gradient_checkpointing_enable'):
+            self.bert.gradient_checkpointing_enable()
+            print("[Model Info] Gradient checkpointing enabled for memory efficiency")
         self.hidden_size = self.bert.config.hidden_size
 
         # Dropout

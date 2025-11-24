@@ -15,7 +15,7 @@ def build_label_idx(data: List[Dict], tagging_scheme: str = "BIO") -> tuple:
     Build label to index mapping from data.
 
     Args:
-        data: List of {"tokens": [...], "labels": [...]}
+        data: List of {"tokens": [...], "labels": [...]} or {"tokens": [...], "tags": [...]}
         tagging_scheme: "BIO" or "BIOES"
 
     Returns:
@@ -24,7 +24,8 @@ def build_label_idx(data: List[Dict], tagging_scheme: str = "BIO") -> tuple:
     label_set = set()
 
     for item in data:
-        labels = item["labels"]
+        # Support both "labels" and "tags" keys
+        labels = item.get("labels") or item.get("tags", [])
         for label in labels:
             label_set.add(label)
 
@@ -99,10 +100,12 @@ class NERDataset(Dataset):
         - label_ids: label indices (one per word, NO -100!)
         """
         features = []
+        unknown_labels = set()  # Track unknown labels for reporting
 
         for example in self.data:
             words = example["tokens"]
-            labels = example.get("labels", None)
+            # Support both "labels" and "tags" keys
+            labels = example.get("labels") or example.get("tags", None)
 
             # Tokenize with is_split_into_words=True
             encoding = self.tokenizer(
@@ -126,24 +129,40 @@ class NERDataset(Dataset):
                     orig_to_tok_index.append(subword_idx)
                     prev_word_idx = word_idx
 
-            # Verify we have one mapping per word
-            assert len(orig_to_tok_index) == len(words), \
-                f"Mismatch: {len(orig_to_tok_index)} mappings for {len(words)} words"
-
-            # Convert labels to indices
+            # Get actual word count (may be less than len(words) if truncation occurred)
+            actual_word_count = len(orig_to_tok_index)
+            
+            # Truncate words and labels to match actual tokenized length
+            words = words[:actual_word_count]
             if labels:
-                label_ids = [self.label2idx[label] for label in labels]
+                labels = labels[:actual_word_count]
+                # Handle unknown labels (labels not in training vocabulary)
+                # Map them to 'O' (outside) or PAD if 'O' doesn't exist
+                default_label_idx = self.label2idx.get('O', 0)  # Use PAD (0) if 'O' not found
+                label_ids = []
+                for label in labels:
+                    if label in self.label2idx:
+                        label_ids.append(self.label2idx[label])
+                    else:
+                        # Unknown label - map to 'O' or PAD
+                        unknown_labels.add(label)
+                        label_ids.append(default_label_idx)
             else:
                 # For inference without labels
-                label_ids = [0] * len(words)
+                label_ids = [0] * actual_word_count
 
             features.append({
                 "input_ids": encoding["input_ids"],
                 "attention_mask": encoding["attention_mask"],
                 "orig_to_tok_index": orig_to_tok_index,
-                "word_seq_len": len(words),
+                "word_seq_len": actual_word_count,
                 "label_ids": label_ids,
             })
+
+        # Report unknown labels if any
+        if unknown_labels:
+            print(f"[Warning] Found {len(unknown_labels)} unknown label(s) not in training vocabulary: {sorted(unknown_labels)}")
+            print(f"[Warning] These labels will be mapped to 'O' (outside) during evaluation")
 
         return features
 
