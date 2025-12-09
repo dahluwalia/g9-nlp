@@ -1,12 +1,4 @@
 """
-Create two functions:
-clean_esci and clean_mave
-
-They should be mindful of the correct formatting of the data.
-
-For each cleaning function, the following needs to be done, keeping in mind
-this is for understanding ambiguous search queries and attribute-value
-extraction:
 Trim whitespace, unit normilzaiton, remove filler words, remove unnecessary
 punctuation, typo resolution based on context, stemming and lemmatization.
 """
@@ -253,7 +245,6 @@ def _expand_contractions(text: str) -> str:
         r"wouldn't\b": "would not",
         r"couldn't\b": "could not",
         r"can't\b": "cannot",
-        r"cannot\b": "cannot",  # Already full
         r"shouldn't\b": "should not",
         r"mustn't\b": "must not",
         r"isn't\b": "is not",
@@ -307,8 +298,6 @@ def _expand_contractions(text: str) -> str:
         r"how'll\b": "how will",
         r"how'd\b": "how would",
         r"let's\b": "let us",
-        # Note: We don't expand possessive 's (e.g., "John's") as it's not a contraction
-        # Only expand 's when it's clearly a contraction (handled above)
         r"'re\b": " are",
         r"'ve\b": " have",
         r"'ll\b": " will",
@@ -329,29 +318,24 @@ def _remove_unnecessary_punctuation(text: str) -> str:
     Remove unnecessary punctuation using text patterns.
     Note: Contractions should already be expanded before this step.
     """
-    # Pattern 1: Remove excessive punctuation (multiple consecutive)
     text = re.sub(r'[!?]{2,}', ' ', text)  # Multiple ! or ?
     text = re.sub(r'[.,;:]{2,}', ' ', text)  # Multiple punctuation
     text = re.sub(r'["\']{2,}', ' ', text)  # Multiple quotes
 
-    # Pattern 2: Remove periods that are likely unnecessary
     # Keep periods after single capital letters (abbreviations: U.S., Dr.)
     # Keep periods at end of sentence (followed by space and capital)
     # Remove standalone periods in middle of text
     text = re.sub(r'(?<![A-Z])\.(?![A-Z\s])', ' ', text)
 
-    # Pattern 3: Remove unnecessary commas (multiple or standalone)
     # Keep commas in numbers (1,000) and lists
     text = re.sub(r',{2,}', ' ', text)  # Multiple commas
     text = re.sub(r'\s+,\s+', ' ', text)  # Standalone commas
 
-    # Pattern 4: Remove unnecessary quotes (but keep apostrophes in words)
     # Remove standalone quotes
     text = re.sub(r'\s+["\']\s+', ' ', text)
     text = re.sub(r'\s+["\']', ' ', text)
     text = re.sub(r'["\']\s+', ' ', text)
 
-    # Pattern 5: Remove other unnecessary punctuation
     # Keep hyphens in compound words (word-word)
     # Remove standalone punctuation
     text = re.sub(r'\s+([^\w\s\'-])+\s+', ' ', text)
