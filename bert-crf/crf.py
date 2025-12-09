@@ -95,136 +95,71 @@ class LinearCRF(nn.Module):
             unlabeled_score: partition function (normalization)
             labeled_score: score of gold sequence
         """
-        all_scores = self._calculate_all_scores(emissions)
-        unlabeled_score = self._forward_unlabeled(all_scores, word_seq_lens)
-        labeled_score = self._forward_labeled(all_scores, word_seq_lens, tags, mask)
+        unlabeled_score = self._forward_unlabeled(emissions, mask)
+        labeled_score = self._forward_labeled(emissions, word_seq_lens, tags, mask)
         return unlabeled_score, labeled_score
 
-    def _calculate_all_scores(self, emissions: torch.Tensor) -> torch.Tensor:
+    def _forward_unlabeled(self, emissions: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
         """
-        Combine emission scores with transition scores.
+        Memory-efficient forward algorithm to calculate the partition function.
+        Avoids materializing (batch, label_size, label_size) tensors.
+        """
+        batch_size, seq_len, label_size = emissions.size()
+        mask = mask.float()
 
-        Args:
-            emissions: (batch_size, seq_len, label_size)
+        # Initialize: score[b, j] = log prob of ending at label j
+        score = self.transition[self.start_idx, :].view(1, label_size) + emissions[:, 0]
 
-        Returns:
-            all_scores: (batch_size, seq_len, label_size, label_size)
-                       all_scores[b,t,i,j] = score of transitioning from label i to j at position t
+        for t in range(1, seq_len):
+            # Compute next_score[j] = logsumexp_i(score[i] + transition[i,j] + emission[j])
+            # Without materializing the full (batch, label_size, label_size) tensor
+            next_score = torch.zeros(batch_size, label_size, device=emissions.device, dtype=emissions.dtype)
+            
+            # For each next label j, compute logsumexp over all previous labels i
+            # This is more memory efficient than broadcasting
+            for j in range(label_size):
+                # score[:, i] + transition[i, j] for all i
+                prev_scores = score + self.transition[:, j].view(1, label_size)  # (batch, label_size)
+                next_score[:, j] = torch.logsumexp(prev_scores, dim=1) + emissions[:, t, j]
+                # Clear intermediate tensor immediately
+                del prev_scores
+            
+            # Apply mask: only update score where mask is True
+            mask_t = mask[:, t].unsqueeze(1)
+            score = mask_t * next_score + (1.0 - mask_t) * score
+            # Clear next_score to free memory
+            del next_score
+
+        # Add transition to STOP and compute final log-sum-exp
+        score = score + self.transition[:, self.stop_idx].view(1, label_size)
+        final_score = torch.logsumexp(score, dim=1)
+        return torch.sum(final_score)
+
+    def _forward_labeled(self, emissions: torch.Tensor, word_seq_lens: torch.Tensor,
+                         tags: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        """
+        Calculate the score of the gold sequence without materializing all transitions.
         """
         batch_size, seq_len, _ = emissions.size()
+        device = emissions.device
+        score = torch.zeros(batch_size, device=device)
 
-        # Expand transitions to all positions
-        # (label_size, label_size) -> (batch, seq_len, label_size, label_size)
-        transition_scores = self.transition.view(1, 1, self.label_size, self.label_size).expand(
-            batch_size, seq_len, self.label_size, self.label_size
-        )
+        start_tags = torch.full((batch_size, 1), self.start_idx, dtype=torch.long, device=device)
+        tags = torch.cat([start_tags, tags], dim=1)
+        mask = mask.float()
 
-        # Expand emissions
-        # (batch, seq_len, label_size) -> (batch, seq_len, 1, label_size)
-        emission_scores = emissions.view(batch_size, seq_len, 1, self.label_size).expand(
-            batch_size, seq_len, self.label_size, self.label_size
-        )
+        for t in range(seq_len):
+            current_tag = tags[:, t + 1]
+            prev_tag = tags[:, t]
 
-        return transition_scores + emission_scores
+            emission_score = torch.gather(emissions[:, t, :], 1, current_tag.unsqueeze(1)).squeeze(1)
+            transition_score = self.transition[prev_tag, current_tag]
+            score += (emission_score + transition_score) * mask[:, t]
 
-    def _forward_unlabeled(self, all_scores: torch.Tensor, word_seq_lens: torch.Tensor) -> torch.Tensor:
-        """
-        Forward algorithm to calculate partition function (normalization term).
+        last_tag = torch.gather(tags[:, 1:], 1, (word_seq_lens - 1).unsqueeze(1)).squeeze(1)
+        score += self.transition[last_tag, self.stop_idx]
 
-        Args:
-            all_scores: (batch_size, max_seq_len, label_size, label_size)
-            word_seq_lens: (batch_size,)
-
-        Returns:
-            Total score summed over batch
-        """
-        batch_size, seq_len, _, _ = all_scores.size()
-        device = all_scores.device
-
-        # alpha[b, t, j] = log sum of scores of all paths ending at label j at position t
-        alpha = torch.zeros(batch_size, seq_len, self.label_size, device=device)
-
-        # Initialize: first position comes from START
-        alpha[:, 0, :] = all_scores[:, 0, self.start_idx, :]
-
-        # Forward pass
-        for t in range(1, seq_len):
-            # alpha[b, t-1, i] -> expand to (batch, label_size, label_size)
-            # all_scores[b, t, i, j]
-            # Sum over previous labels i
-            before_log_sum_exp = (
-                alpha[:, t-1, :].view(batch_size, self.label_size, 1).expand(batch_size, self.label_size, self.label_size)
-                + all_scores[:, t, :, :]
-            )
-            alpha[:, t, :] = torch.logsumexp(before_log_sum_exp, dim=1)
-
-        # Get alpha at actual sequence end for each batch item
-        # Gather along time dimension
-        last_alpha = torch.gather(
-            alpha,  # (batch, seq_len, label_size)
-            1,  # dim
-            word_seq_lens.view(batch_size, 1, 1).expand(batch_size, 1, self.label_size) - 1
-        ).view(batch_size, self.label_size)
-
-        # Add transition to STOP
-        last_alpha += self.transition[:, self.stop_idx].view(1, self.label_size).expand(batch_size, self.label_size)
-
-        # Log-sum-exp over final labels
-        final_score = log_sum_exp_pytorch(last_alpha.view(batch_size, self.label_size, 1)).view(batch_size)
-
-        return torch.sum(final_score)  # Sum over batch
-
-    def _forward_labeled(self, all_scores: torch.Tensor, word_seq_lens: torch.Tensor,
-                        tags: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
-        """
-        Calculate score of the gold label sequence.
-
-        Args:
-            all_scores: (batch_size, seq_len, label_size, label_size)
-            word_seq_lens: (batch_size,)
-            tags: (batch_size, seq_len) - gold labels
-            mask: (batch_size, seq_len)
-
-        Returns:
-            Total score summed over batch
-        """
-        batch_size, seq_len, _, _ = all_scores.shape
-
-        # Extract scores for gold transitions
-        # all_scores[b, t, :, tags[b, t]] gives scores of all transitions TO tags[b,t] at position t
-        current_tag_scores = torch.gather(
-            all_scores,
-            3,  # dim - gather along last dimension
-            tags.view(batch_size, seq_len, 1, 1).expand(batch_size, seq_len, self.label_size, 1)
-        ).view(batch_size, seq_len, self.label_size)
-
-        # Score from START to first tag
-        start_scores = current_tag_scores[:, 0, self.start_idx]  # (batch_size,)
-
-        # Scores for middle transitions (if seq_len > 1)
-        if seq_len > 1:
-            # current_tag_scores[b, t, tags[b, t-1]] = score from tags[t-1] to tags[t]
-            middle_scores = torch.gather(
-                current_tag_scores[:, 1:, :],  # (batch, seq_len-1, label_size)
-                2,  # dim
-                tags[:, :-1].view(batch_size, seq_len-1, 1)  # previous tags
-            ).view(batch_size, seq_len-1)
-
-        # Score from last tag to STOP
-        end_tag_ids = torch.gather(tags, 1, word_seq_lens.view(batch_size, 1) - 1)
-        stop_scores = torch.gather(
-            self.transition[:, self.stop_idx].view(1, self.label_size).expand(batch_size, self.label_size),
-            1,
-            end_tag_ids
-        ).view(batch_size)
-
-        # Sum up all scores
-        total_score = torch.sum(start_scores) + torch.sum(stop_scores)
-        if seq_len > 1:
-            # Only add middle scores where mask is True
-            total_score += torch.sum(middle_scores * mask[:, 1:])
-
-        return total_score
+        return torch.sum(score)
 
     def decode(self, emissions: torch.Tensor, word_seq_lens: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         """
@@ -238,64 +173,48 @@ class LinearCRF(nn.Module):
             best_scores: (batch_size,)
             best_paths: (batch_size, max_seq_len) - predicted label indices
         """
-        all_scores = self._calculate_all_scores(emissions)
-        return self._viterbi_decode(all_scores, word_seq_lens)
+        return self._viterbi_decode(emissions, word_seq_lens)
 
-    def _viterbi_decode(self, all_scores: torch.Tensor, word_seq_lens: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    def _viterbi_decode(self, emissions: torch.Tensor, word_seq_lens: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         """
-        Viterbi algorithm for best path decoding.
+        Memory-efficient Viterbi decoding without materializing large tensors.
         """
-        batch_size, seq_len, _, _ = all_scores.shape
-        device = all_scores.device
+        batch_size, seq_len, label_size = emissions.size()
+        device = emissions.device
 
-        # scores_record[b, t, j] = best score ending at label j at position t
-        scores_record = torch.zeros(batch_size, seq_len, self.label_size, device=device)
+        score = self.transition[self.start_idx, :].view(1, label_size) + emissions[:, 0]
+        history = []
+        mask = torch.arange(seq_len, device=device).unsqueeze(0) < word_seq_lens.unsqueeze(1)
 
-        # idx_record[b, t, j] = best previous label to reach j at position t
-        idx_record = torch.zeros(batch_size, seq_len, self.label_size, dtype=torch.long, device=device)
-
-        # Initialize
-        start_ids = torch.full((batch_size, self.label_size), self.start_idx, dtype=torch.long, device=device)
-        scores_record[:, 0, :] = all_scores[:, 0, self.start_idx, :]
-        idx_record[:, 0, :] = start_ids
-
-        # Forward pass
         for t in range(1, seq_len):
-            # scores_idx[b, i, j] = score of transitioning from i to j at position t
-            scores_idx = (
-                scores_record[:, t-1, :].view(batch_size, self.label_size, 1).expand(batch_size, self.label_size, self.label_size)
-                + all_scores[:, t, :, :]
-            )
-            # Find best previous label for each current label
-            idx_record[:, t, :] = torch.argmax(scores_idx, dim=1)
-            scores_record[:, t, :] = torch.gather(scores_idx, 1, idx_record[:, t, :].view(batch_size, 1, self.label_size)).view(batch_size, self.label_size)
+            # Compute max over previous states without materializing full tensor
+            next_score = torch.zeros(batch_size, label_size, device=device, dtype=emissions.dtype)
+            next_path = torch.zeros(batch_size, label_size, dtype=torch.long, device=device)
+            
+            for j in range(label_size):
+                # For each next label j, find best previous label i
+                prev_scores = score + self.transition[:, j].view(1, label_size)  # (batch, label_size)
+                next_score[:, j], next_path[:, j] = torch.max(prev_scores, dim=1)
+            
+            next_score = next_score + emissions[:, t]
+            history.append(next_path)
 
-        # Get scores at actual sequence end
-        last_scores = torch.gather(
-            scores_record,
-            1,
-            word_seq_lens.view(batch_size, 1, 1).expand(batch_size, 1, self.label_size) - 1
-        ).view(batch_size, self.label_size)
+            valid = mask[:, t].unsqueeze(1)
+            score = torch.where(valid, next_score, score)
 
-        # Add transition to STOP
-        last_scores += self.transition[:, self.stop_idx].view(1, self.label_size).expand(batch_size, self.label_size)
+        score = score + self.transition[:, self.stop_idx].view(1, label_size)
+        best_scores, best_last_tag = torch.max(score, dim=1)
 
-        # Backtrack
-        decode_idx = torch.zeros(batch_size, seq_len, dtype=torch.long, device=device)
-        decode_idx[:, 0] = torch.argmax(last_scores, dim=1)
-        best_scores = torch.gather(last_scores, 1, decode_idx[:, 0].view(batch_size, 1))
+        best_paths = torch.zeros(batch_size, seq_len, dtype=torch.long, device=device)
+        best_paths[:, -1] = best_last_tag
 
-        # Backtrack through the path
-        mask = torch.ones_like(word_seq_lens, dtype=torch.long, device=device)
-        for distance in range(seq_len - 1):
-            # Get the index record at position (seq_len - distance - 1)
-            gather_idx = torch.where(
-                word_seq_lens - distance - 1 > 0,
-                word_seq_lens - distance - 1,
-                mask
-            ).view(batch_size, 1, 1).expand(batch_size, 1, self.label_size)
+        for t in range(seq_len - 2, -1, -1):
+            next_tag = best_paths[:, t + 1].unsqueeze(1)
+            best_tag = torch.gather(history[t], 1, next_tag).squeeze(1)
+            valid = mask[:, t + 1]
+            best_paths[:, t] = torch.where(valid, best_tag, best_paths[:, t + 1])
 
-            last_idx_record = torch.gather(idx_record, 1, gather_idx).view(batch_size, self.label_size)
-            decode_idx[:, distance + 1] = torch.gather(last_idx_record, 1, decode_idx[:, distance].view(batch_size, 1)).view(batch_size)
+        # Zero-out padding positions for clarity
+        best_paths = best_paths * mask.long()
 
-        return best_scores, decode_idx
+        return best_scores, best_paths
