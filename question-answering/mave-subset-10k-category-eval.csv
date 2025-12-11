@@ -1,0 +1,65 @@
+Category,Precision,Recall,F1 Score,Num Examples
+Appliques & Patches,0.0000,0.0000,0.0000,14
+Aprons,0.0000,0.0000,0.0000,1
+Baby & Toddler Bottoms,0.0000,0.0000,0.0000,1
+Baby & Toddler Dresses,0.0000,0.0000,0.0000,4
+Baby & Toddler Gloves & Mittens,1.0000,1.0000,1.0000,2
+Baby & Toddler Hats,1.0000,1.0000,1.0000,5
+Baby & Toddler Outfits,0.0000,0.0000,0.0000,2
+Baby & Toddler Sleepwear,1.0000,1.0000,1.0000,2
+Baby & Toddler Socks & Tights,0.8571,0.8000,0.8276,30
+Baby & Toddler Swimwear,1.0000,1.0000,1.0000,1
+Baby & Toddler Tops,0.6154,0.6154,0.6154,13
+Baby One-Pieces,0.7907,0.7556,0.7727,45
+Backpacks,0.9459,0.9211,0.9333,38
+Body Jewelry,0.8971,0.8714,0.8841,70
+Bracelets,0.9875,0.9875,0.9875,80
+Bras,0.8235,0.7778,0.8000,54
+Briefcases,0.9000,0.9000,0.9000,10
+Brooches & Lapel Pins,0.8958,0.8958,0.8958,48
+Charms & Pendants,0.9095,0.8984,0.9039,246
+Clothing,0.4615,0.4615,0.4615,13
+Coats & Jackets,0.7794,0.7794,0.7794,68
+Costume Gloves,1.0000,1.0000,1.0000,1
+Costumes,0.9153,0.9000,0.9076,60
+Diapers,1.0000,1.0000,1.0000,1
+Dresses,0.7000,0.6901,0.6950,71
+Duffel Bags,0.7500,0.6667,0.7059,9
+Earrings,0.9547,0.9547,0.9547,331
+Eyeglasses,0.0000,0.0000,0.0000,2
+Gloves & Mittens,0.9804,0.9804,0.9804,51
+Hair Accessories,1.0000,1.0000,1.0000,1
+Handbags,1.0000,1.0000,1.0000,6
+Hats,0.9000,0.9000,0.9000,10
+Jewelry Holders,0.8228,0.8125,0.8176,80
+Lingerie,0.4444,0.4444,0.4444,9
+Locks & Keys,1.0000,1.0000,1.0000,2
+Luggage & Bags,0.7500,0.7500,0.7500,4
+Masks,0.5000,0.5000,0.5000,14
+Messenger Bags,1.0000,1.0000,1.0000,11
+Necklaces,0.9500,0.9048,0.9268,21
+Nightgowns,1.0000,1.0000,1.0000,2
+Packing Organizers,1.0000,0.5000,0.6667,2
+Pants,0.8810,0.8409,0.8605,44
+Parasols & Rain Umbrellas,0.9310,0.9310,0.9310,29
+Pinback Buttons,0.6471,0.6471,0.6471,17
+Rings,0.9151,0.9151,0.9151,106
+Scarves & Shawls,0.8182,0.8182,0.8182,11
+Shirts & Tops,0.8290,0.8259,0.8275,540
+Shoe Racks & Organizers,0.0000,0.0000,0.0000,1
+Shoes,0.9756,0.9747,0.9752,6283
+Shorts,1.0000,1.0000,1.0000,7
+Skirts,1.0000,0.6667,0.8000,3
+Socks,0.8824,0.8824,0.8824,68
+Sports Uniforms,0.0000,0.0000,0.0000,1
+Suitcases,0.5714,0.5714,0.5714,7
+Sunglasses,0.7353,0.7246,0.7299,69
+Swimwear,0.0000,0.0000,0.0000,2
+Toy Weapons & Gadgets,0.2000,0.1667,0.1818,6
+Underwear,0.9437,0.9437,0.9437,71
+Uniforms,0.3333,0.3333,0.3333,3
+Vests,1.0000,1.0000,1.0000,1
+Wallets & Money Clips,0.9806,0.9806,0.9806,103
+Watches,0.9882,0.9882,0.9882,1184
+Wedding & Bridal Party Dresses,0.0000,0.0000,0.0000,1
+Wigs,0.7500,0.7500,0.7500,8

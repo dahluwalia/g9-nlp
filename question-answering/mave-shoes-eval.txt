@@ -1,0 +1,119 @@
+OVERALL RESULTS
+================================================================================
+
+Overall Metrics:
+  Precision: 0.9620
+  Recall:    0.9631
+  F1 Score:  0.9625
+
+Overall Counts:
+  VC (Correct values):      92672
+  VW (Wrong values):         3360
+  VN (Missed values):         191
+  NV (False positives):       302
+  NN (Correct negatives):   10767
+  Total:                   107292
+
+================================================================================
+PER-CATEGORY RESULTS
+================================================================================
+
+Shoes:
+  Precision: 0.9620
+  Recall:    0.9631
+  F1 Score:  0.9625
+  Examples:  107292
+
+================================================================================
+PER-ATTRIBUTE RESULTS
+================================================================================
+
+Athletic Shoe Style:
+  Precision: 0.9660
+  Recall:    0.9664
+  F1 Score:  0.9662
+  Examples:  9153
+
+Baby Department:
+  Precision: 0.9675
+  Recall:    0.8976
+  F1 Score:  0.9312
+  Examples:  946
+
+Boot Style:
+  Precision: 0.8882
+  Recall:    0.8861
+  F1 Score:  0.8872
+  Examples:  2818
+
+Dance Shoe Style:
+  Precision: 0.9712
+  Recall:    0.9712
+  F1 Score:  0.9712
+  Examples:  1242
+
+Heel Height:
+  Precision: 0.9638
+  Recall:    0.9747
+  F1 Score:  0.9693
+  Examples:  6519
+
+Heel Style:
+  Precision: 0.9904
+  Recall:    0.9926
+  F1 Score:  0.9915
+  Examples:  5723
+
+Pattern:
+  Precision: 0.9373
+  Recall:    0.9701
+  F1 Score:  0.9534
+  Examples:  1782
+
+Sandal Style:
+  Precision: 0.6667
+  Recall:    0.1333
+  F1 Score:  0.2222
+  Examples:  844
+
+Shaft Height:
+  Precision: 0.8494
+  Recall:    0.8496
+  F1 Score:  0.8495
+  Examples:  5927
+
+Silhouette:
+  Precision: 0.9779
+  Recall:    0.9846
+  F1 Score:  0.9812
+  Examples:  9554
+
+Specialty Style:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  841
+
+Style:
+  Precision: 0.9574
+  Recall:    0.9655
+  F1 Score:  0.9614
+  Examples:  9337
+
+Toddler Department:
+  Precision: 0.9579
+  Recall:    0.9785
+  F1 Score:  0.9681
+  Examples:  854
+
+Toe Style:
+  Precision: 0.9290
+  Recall:    0.9336
+  F1 Score:  0.9313
+  Examples:  2995
+
+Type:
+  Precision: 0.9735
+  Recall:    0.9722
+  F1 Score:  0.9728
+  Examples:  48757

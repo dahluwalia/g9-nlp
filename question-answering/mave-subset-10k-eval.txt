@@ -1,0 +1,383 @@
+Appliques & Patches:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  14
+
+Aprons:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  1
+
+Baby & Toddler Bottoms:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  1
+
+Baby & Toddler Dresses:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  4
+
+Baby & Toddler Gloves & Mittens:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  2
+
+Baby & Toddler Hats:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  5
+
+Baby & Toddler Outfits:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  2
+
+Baby & Toddler Sleepwear:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  2
+
+Baby & Toddler Socks & Tights:
+  Precision: 0.8571
+  Recall:    0.8000
+  F1 Score:  0.8276
+  Examples:  30
+
+Baby & Toddler Swimwear:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  1
+
+Baby & Toddler Tops:
+  Precision: 0.6154
+  Recall:    0.6154
+  F1 Score:  0.6154
+  Examples:  13
+
+Baby One-Pieces:
+  Precision: 0.7907
+  Recall:    0.7556
+  F1 Score:  0.7727
+  Examples:  45
+
+Backpacks:
+  Precision: 0.9459
+  Recall:    0.9211
+  F1 Score:  0.9333
+  Examples:  38
+
+Body Jewelry:
+  Precision: 0.8971
+  Recall:    0.8714
+  F1 Score:  0.8841
+  Examples:  70
+
+Bracelets:
+  Precision: 0.9875
+  Recall:    0.9875
+  F1 Score:  0.9875
+  Examples:  80
+
+Bras:
+  Precision: 0.8235
+  Recall:    0.7778
+  F1 Score:  0.8000
+  Examples:  54
+
+Briefcases:
+  Precision: 0.9000
+  Recall:    0.9000
+  F1 Score:  0.9000
+  Examples:  10
+
+Brooches & Lapel Pins:
+  Precision: 0.8958
+  Recall:    0.8958
+  F1 Score:  0.8958
+  Examples:  48
+
+Charms & Pendants:
+  Precision: 0.9095
+  Recall:    0.8984
+  F1 Score:  0.9039
+  Examples:  246
+
+Clothing:
+  Precision: 0.4615
+  Recall:    0.4615
+  F1 Score:  0.4615
+  Examples:  13
+
+Coats & Jackets:
+  Precision: 0.7794
+  Recall:    0.7794
+  F1 Score:  0.7794
+  Examples:  68
+
+Costume Gloves:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  1
+
+Costumes:
+  Precision: 0.9153
+  Recall:    0.9000
+  F1 Score:  0.9076
+  Examples:  60
+
+Diapers:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  1
+
+Dresses:
+  Precision: 0.7000
+  Recall:    0.6901
+  F1 Score:  0.6950
+  Examples:  71
+
+Duffel Bags:
+  Precision: 0.7500
+  Recall:    0.6667
+  F1 Score:  0.7059
+  Examples:  9
+
+Earrings:
+  Precision: 0.9547
+  Recall:    0.9547
+  F1 Score:  0.9547
+  Examples:  331
+
+Eyeglasses:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  2
+
+Gloves & Mittens:
+  Precision: 0.9804
+  Recall:    0.9804
+  F1 Score:  0.9804
+  Examples:  51
+
+Hair Accessories:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  1
+
+Handbags:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  6
+
+Hats:
+  Precision: 0.9000
+  Recall:    0.9000
+  F1 Score:  0.9000
+  Examples:  10
+
+Jewelry Holders:
+  Precision: 0.8228
+  Recall:    0.8125
+  F1 Score:  0.8176
+  Examples:  80
+
+Lingerie:
+  Precision: 0.4444
+  Recall:    0.4444
+  F1 Score:  0.4444
+  Examples:  9
+
+Locks & Keys:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  2
+
+Luggage & Bags:
+  Precision: 0.7500
+  Recall:    0.7500
+  F1 Score:  0.7500
+  Examples:  4
+
+Masks:
+  Precision: 0.5000
+  Recall:    0.5000
+  F1 Score:  0.5000
+  Examples:  14
+
+Messenger Bags:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  11
+
+Necklaces:
+  Precision: 0.9500
+  Recall:    0.9048
+  F1 Score:  0.9268
+  Examples:  21
+
+Nightgowns:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  2
+
+Packing Organizers:
+  Precision: 1.0000
+  Recall:    0.5000
+  F1 Score:  0.6667
+  Examples:  2
+
+Pants:
+  Precision: 0.8810
+  Recall:    0.8409
+  F1 Score:  0.8605
+  Examples:  44
+
+Parasols & Rain Umbrellas:
+  Precision: 0.9310
+  Recall:    0.9310
+  F1 Score:  0.9310
+  Examples:  29
+
+Pinback Buttons:
+  Precision: 0.6471
+  Recall:    0.6471
+  F1 Score:  0.6471
+  Examples:  17
+
+Rings:
+  Precision: 0.9151
+  Recall:    0.9151
+  F1 Score:  0.9151
+  Examples:  106
+
+Scarves & Shawls:
+  Precision: 0.8182
+  Recall:    0.8182
+  F1 Score:  0.8182
+  Examples:  11
+
+Shirts & Tops:
+  Precision: 0.8290
+  Recall:    0.8259
+  F1 Score:  0.8275
+  Examples:  540
+
+Shoe Racks & Organizers:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  1
+
+Shoes:
+  Precision: 0.9756
+  Recall:    0.9747
+  F1 Score:  0.9752
+  Examples:  6283
+
+Shorts:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  7
+
+Skirts:
+  Precision: 1.0000
+  Recall:    0.6667
+  F1 Score:  0.8000
+  Examples:  3
+
+Socks:
+  Precision: 0.8824
+  Recall:    0.8824
+  F1 Score:  0.8824
+  Examples:  68
+
+Sports Uniforms:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  1
+
+Suitcases:
+  Precision: 0.5714
+  Recall:    0.5714
+  F1 Score:  0.5714
+  Examples:  7
+
+Sunglasses:
+  Precision: 0.7353
+  Recall:    0.7246
+  F1 Score:  0.7299
+  Examples:  69
+
+Swimwear:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  2
+
+Toy Weapons & Gadgets:
+  Precision: 0.2000
+  Recall:    0.1667
+  F1 Score:  0.1818
+  Examples:  6
+
+Underwear:
+  Precision: 0.9437
+  Recall:    0.9437
+  F1 Score:  0.9437
+  Examples:  71
+
+Uniforms:
+  Precision: 0.3333
+  Recall:    0.3333
+  F1 Score:  0.3333
+  Examples:  3
+
+Vests:
+  Precision: 1.0000
+  Recall:    1.0000
+  F1 Score:  1.0000
+  Examples:  1
+
+Wallets & Money Clips:
+  Precision: 0.9806
+  Recall:    0.9806
+  F1 Score:  0.9806
+  Examples:  103
+
+Watches:
+  Precision: 0.9882
+  Recall:    0.9882
+  F1 Score:  0.9882
+  Examples:  1184
+
+Wedding & Bridal Party Dresses:
+  Precision: 0.0000
+  Recall:    0.0000
+  F1 Score:  0.0000
+  Examples:  1
+
+Wigs:
+  Precision: 0.7500
+  Recall:    0.7500
+  F1 Score:  0.7500
+  Examples:  8
